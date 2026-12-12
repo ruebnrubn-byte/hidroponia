@@ -1645,27 +1645,64 @@ function filasExport(fechas, soloIds){
   return out;
 }
 function xmlEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* ---------- Exportar a Excel (.xlsx real, se abre en Excel del celular, Google Sheets y WPS) ---------- */
+// Se arma el .xlsx aquí mismo (es un .zip con archivos XML), sin librerías externas, para que funcione sin internet.
+const CRC_T=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(b){ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=CRC_T[(c^b[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipear(archivos){ // [{nombre, texto}] -> Blob .zip sin compresión
+  const enc=new TextEncoder(), partes=[], central=[]; let off=0;
+  const u16=v=>[v&255,(v>>>8)&255], u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+  archivos.forEach(a=>{
+    const nom=enc.encode(a.nombre), dat=enc.encode(a.texto), crc=crc32(dat);
+    const cab=[...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(dat.length),...u32(dat.length),...u16(nom.length),...u16(0)];
+    partes.push(new Uint8Array(cab),nom,dat);
+    central.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(dat.length),...u32(dat.length),...u16(nom.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nom);
+    off+=cab.length+nom.length+dat.length;
+  });
+  const tamC=central.reduce((s,p)=>s+p.length,0);
+  const fin=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(archivos.length),...u16(archivos.length),...u32(tamC),...u32(off),...u16(0)]);
+  return new Blob([...partes,...central,fin],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function colLetra(i){ let s=''; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; }
 function exportarXLS(fechas,nombre,soloIds){
   if(sucio) guardarAhora();
   const filas = filasExport(fechas,soloIds);
   if(!filas.length){ alert('No hay datos para exportar.'); return; }
-  const pctCols=[16,17];
-  let x='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
-  '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
-  '<Styles><Style ss:ID="h"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1F6B45" ss:Pattern="Solid"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>'+
-  '<Style ss:ID="p"><NumberFormat ss:Format="0.0%"/></Style></Styles>'+
-  '<Worksheet ss:Name="Registro riego"><Table>';
-  ENC.forEach(()=>x+='<Column ss:Width="85"/>');
-  x+='<Row ss:Height="42">'+ENC.map(h=>'<Cell ss:StyleID="h"><Data ss:Type="String">'+xmlEsc(h)+'</Data></Cell>').join('')+'</Row>';
-  filas.forEach(r=>{
-    x+='<Row>'+r.map((v,i)=>{
-      if(v===null||v===undefined||v==='') return '<Cell/>';
-      if(typeof v==='number') return '<Cell'+(pctCols.includes(i)?' ss:StyleID="p"':'')+'><Data ss:Type="Number">'+v+'</Data></Cell>';
-      return '<Cell><Data ss:Type="String">'+xmlEsc(v)+'</Data></Cell>';
-    }).join('')+'</Row>';
-  });
-  x+='</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane></WorksheetOptions></Worksheet></Workbook>';
-  descargar(new Blob([x],{type:'application/vnd.ms-excel'}), nombre+'.xls');
+  const pctCols=[16,17], ancho=ENC.map(h=>Math.min(28,Math.max(9,h.length*0.9)));
+  const serial=f=>{ const [y,m,d]=f.split('-').map(Number); return (Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5; };
+  const numSiPuede=v=>(typeof v==='string' && /^-?\d+(\.\d+)?$/.test(v.trim()))? Number(v) : v;
+  filas.forEach(f=>{ f[1]=serial(f[1]); f[6]=numSiPuede(f[6]); f[7]=numSiPuede(f[7]); });   // fecha real; bloque y válvula como número
+  const celda=(v,i,r,est)=>{ const ref=colLetra(i)+r;
+    if(v===null||v===undefined||v==='') return est?'<c r="'+ref+'" s="'+est+'"/>':'';
+    if(i===1 && !est && typeof v==='number') return '<c r="'+ref+'" s="3"><v>'+v+'</v></c>';
+    if(typeof v==='number') return '<c r="'+ref+'"'+(pctCols.includes(i)?' s="2"':(est?' s="'+est+'"':''))+'><v>'+v+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr"'+(est?' s="'+est+'"':'')+'><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>'; };
+  let hoja='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+
+    '<cols>'+ancho.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w.toFixed(1)+'" customWidth="1"/>').join('')+'</cols><sheetData>'+
+    '<row r="1" ht="30" customHeight="1">'+ENC.map((h,i)=>celda(h,i,1,1)).join('')+'</row>'+
+    filas.map((f,k)=>'<row r="'+(k+2)+'">'+f.map((v,i)=>celda(v,i,k+2,0)).join('')+'</row>').join('')+
+    '</sheetData><autoFilter ref="A1:'+colLetra(ENC.length-1)+(filas.length+1)+'"/></worksheet>';
+  const estilos='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<numFmts count="2"><numFmt numFmtId="164" formatCode="0.0%"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/></numFmts>'+
+    '<fonts count="2"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts>'+
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F6B45"/></patternFill></fill></fills>'+
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>'+
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>'+
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const blob=zipear([
+    {nombre:'[Content_Types].xml', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {nombre:'_rels/.rels', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {nombre:'xl/workbook.xml', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Registro riego" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'Registro riego\'!$A$1:$'+colLetra(ENC.length-1)+'$'+(filas.length+1)+'</definedName></definedNames></workbook>'},
+    {nombre:'xl/_rels/workbook.xml.rels', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {nombre:'xl/worksheets/sheet1.xml', texto:hoja},
+    {nombre:'xl/styles.xml', texto:estilos}
+  ]);
+  descargar(blob, nombre+'.xlsx');
 }
 function descargar(blob,nombre){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nombre;
