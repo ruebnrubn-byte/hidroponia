@@ -1,0 +1,17 @@
+{
+  "name": "Registro de riego hidroponía",
+  "short_name": "Riego",
+  "description": "Registro diario de riego, drenaje y ejecución por bloque y válvula, con resumen gerencial.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fafbfa",
+  "theme_color": "#1f6b45",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
