@@ -8,7 +8,7 @@ App web para registrar a diario el riego por bloque y válvula (colector, drenad
 
 | Archivo | Para qué sirve |
 |---|---|
-| `index.html` | La app completa (registro, resumen gerencial, gráficas). |
+| `index.html` | La app completa: pestañas **Registro**, **Resumen gerencial** y **Datos** (tabla por fecha, rango y bloque, con descarga a Excel). |
 | `manifest.webmanifest`, `icono-192.png`, `icono-512.png` | Permiten instalarla en el celular como una app. |
 | `sw.js` | Guarda la app en el celular para abrirla sin internet. |
 | `apps-script/Codigo.gs` | Código que se pega en Google Sheets para recibir y entregar los datos. |
