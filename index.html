@@ -87,6 +87,19 @@ table.cfg input{width:100%;padding:5px;border:1px solid var(--borde);border-radi
 .fsel select{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--borde);border-radius:8px;background:#fff;color:var(--txt);font-weight:700}
 .vacio2{background:#fff;border:1px dashed var(--borde);border-radius:12px;padding:20px;text-align:center;color:var(--sub);font-size:14px}
 .solo-cel{display:none}
+#pDatos{display:none}
+body:not(.cel)[data-v="dat"] #pDatos, body.cel[data-p="4"] #pDatos{display:block}
+body:not(.cel)[data-v="dat"] main>section:not(#pDatos), body:not(.cel)[data-v="dat"] main>.leyenda, body:not(.cel)[data-v="dat"] main>.nota, body:not(.cel)[data-v="dat"] main>.firmas{display:none}
+body:not(.cel)[data-v="dat"] #pDatos{max-width:1180px;margin:0 auto}
+.dflt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dflt label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--sub)}
+.dflt input,.dflt select{font:inherit;font-size:15px;padding:7px;border:1px solid var(--borde);border-radius:7px;background:#fff;color:var(--txt);min-width:0;width:100%}
+.drap{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.dres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dres div{background:var(--gris);border-radius:8px;padding:8px;text-align:center}
+.dres span{display:block;font-size:11px;color:var(--sub);font-weight:600}.dres b{font-size:18px}
+#dXls{padding:9px 16px}
+@media (max-width:760px){ .dflt{grid-template-columns:1fr 1fr} .dflt label:last-child{grid-column:1/-1} .dres{grid-template-columns:repeat(2,minmax(0,1fr))} }
 #calCard{max-width:520px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .calh b{font-size:16px;color:var(--verde)}
@@ -380,7 +393,7 @@ body.cel label.f input, body.cel label.f select{font-size:16px}
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="estado" id="estado">Sin cambios</div><button class="sync" id="syncEstado" type="button">…</button></div>
 </header>
 <div id="toast"></div>
-<nav id="tabs" class="no-print"><button data-tab="reg" class="sel">Registro</button><button data-tab="res">Resumen gerencial</button></nav>
+<nav id="tabs" class="no-print"><button data-tab="reg" class="sel">Registro</button><button data-tab="res">Resumen gerencial</button><button data-tab="dat">Datos</button></nav>
 
 <main>
   <!-- CALENDARIO -->
@@ -490,6 +503,22 @@ body.cel label.f input, body.cel label.f select{font-size:16px}
 
   <!-- HISTORIAL -->
   <!-- CIERRE (celular) -->
+  <!-- DATOS: visualizador por fecha con descarga a Excel -->
+  <section id="pDatos" class="no-print">
+    <div class="card">
+      <h2>Datos registrados</h2>
+      <div class="dflt">
+        <label>Desde<input type="date" id="dDesde"></label>
+        <label>Hasta<input type="date" id="dHasta"></label>
+        <label>Bloque<select id="dBloque"></select></label>
+      </div>
+      <div class="drap"><button class="peq" data-dr="dia">Solo este día</button><button class="peq" data-dr="7">Últimos 7 días</button><button class="peq" data-dr="30">Últimos 30 días</button><button class="peq" data-dr="todo">Todo</button></div>
+      <div class="dres" id="dRes"></div>
+      <div class="dtbar" style="margin-top:10px"><b id="dInfo"></b><button class="pri" id="dXls">Descargar Excel</button></div>
+      <div class="dt" id="dTabla" style="max-height:65vh"></div>
+    </div>
+  </section>
+
   <section id="pant3" class="solo-cel no-print">
     <div id="p3Res"></div>
     <div class="card" id="p3BtnsCard"><h2>Guardar y enviar</h2><div id="p3Btns"></div></div>
@@ -812,16 +841,18 @@ $('calPrev').onclick=()=>{ calM--; if(calM<0){calM=11;calY--;} pintarCal(); };
 $('calNext').onclick=()=>{ calM++; if(calM>11){calM=0;calY++;} pintarCal(); };
 
 /* ---------- Pantallas del celular: 1 día de riego · 2 ajustes y bloques · 3 cierre ---------- */
-function resumenVisible(){ return document.body.classList.contains('cel') ? document.body.dataset.p==='3' : document.body.dataset.v==='res'; }
-function marcarTabs(){ const r=resumenVisible(); document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.classList.toggle('sel',(b.dataset.tab==='res')===r)); }
-$('tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return;
-  if(document.body.classList.contains('cel')) setPantalla(b.dataset.tab==='res'?3:(document.body.dataset.p==='3'?1:+document.body.dataset.p));
-  else { if(sucio) guardarAhora(); document.body.dataset.v=b.dataset.tab; marcarTabs(); if(b.dataset.tab==='res') pintarPant3(); window.scrollTo({top:0}); } });
+function tabActual(){ const b=document.body; if(b.classList.contains('cel')) return b.dataset.p==='3'?'res':b.dataset.p==='4'?'dat':'reg'; return b.dataset.v||'reg'; }
+function resumenVisible(){ return tabActual()==='res'; }
+function marcarTabs(){ const t=tabActual(); document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab===t)); }
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; const t=b.dataset.tab;
+  if(document.body.classList.contains('cel')){ const p=+document.body.dataset.p; setPantalla(t==='res'?3:t==='dat'?4:(p>=3?1:p)); }
+  else { if(sucio) guardarAhora(); document.body.dataset.v=t; marcarTabs(); if(t==='res') pintarPant3(); if(t==='dat') pintarDatos(true); window.scrollTo({top:0}); } });
 function setPantalla(n){
   if(sucio) guardarAhora();
   document.body.dataset.p = n; marcarTabs();
   if(n===2) pintarTarjetas();
   if(n===3) pintarPant3();
+  if(n===4) pintarDatos(true);
   window.scrollTo({top:0});
 }
 $('bP1Next').onclick=()=>setPantalla(2);
@@ -1131,10 +1162,14 @@ function graficasSel(cont, fechas, ids, cfg, semanal){
 }
 function tablaSel(cont, fechas, ids){
   const rD=DB.config.rangoDren, rE=DB.config.rangoEjec, v=x=>(x===''||x===null||x===undefined)?'':esc(vstr(x));
-  let h='<table><thead><tr><th>Semana</th><th>Fecha</th><th>Bloque</th><th>Válvula</th><th>Goteros</th><th>Vol. pulso</th><th>Pulsos</th><th>Programado L</th><th>Colector cc</th><th>Cama piloto L</th><th>Drenado L</th><th>% Drenaje</th><th>% Ejecución</th><th>Humedad</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE dren.</th><th>pH dren.</th><th>Nota</th></tr></thead><tbody>';
+  const varios=fechas.length>1;
+  let h='<table><thead><tr>'+(varios?'<th>Fecha</th>':'')+'<th>Bloque</th><th>Válvula</th><th>Colector cc</th><th>Drenado L</th><th>% Drenaje</th><th>% Ejecución</th><th>Cama piloto L</th><th>Programado L</th><th>Humedad</th><th>Goteros</th><th>Vol. pulso</th><th>Pulsos</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE dren.</th><th>pH dren.</th><th>Nota</th><th>Semana</th></tr></thead><tbody>';
   let n=0;
   fechas.slice().reverse().forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(!x||num(x.colector)===null) return; const c=calcFila(x); n++;
-    h+='<tr><td>'+etqSem(f)+'</td><td>'+f.slice(8)+'/'+f.slice(5,7)+'/'+f.slice(0,4)+'</td><td>'+esc(x.b)+'</td><td>'+esc(x.v)+'</td><td>'+v(x.g)+'</td><td>'+v(x.pulso)+'</td><td>'+v(x.pulsos)+'</td><td>'+v(x.prog)+'</td><td>'+v(x.colector)+'</td><td>'+fmt(c.piloto,1)+'</td><td>'+v(x.drenado)+'</td><td class="'+claseRango(c.pDren,rD)+'">'+pct(c.pDren)+'</td><td class="'+claseRango(c.pEjec,rE)+'">'+pct(c.pEjec)+'</td><td>'+v(x.hum)+'</td><td>'+v(x.ceB)+'</td><td>'+v(x.phB)+'</td><td>'+v(x.ceE)+'</td><td>'+v(x.phE)+'</td><td>'+v(x.ceD)+'</td><td>'+v(x.phD)+'</td><td style="text-align:left">'+esc(x.nota||'')+'</td></tr>'; }); });
+    h+='<tr>'+(varios?'<td>'+f.slice(8)+'/'+f.slice(5,7)+'/'+f.slice(0,4)+'</td>':'')+'<td>'+esc(x.b)+'</td><td><b>'+esc(x.v)+'</b></td><td>'+v(x.colector)+'</td><td>'+v(x.drenado)+'</td>'+
+       '<td class="'+claseRango(c.pDren,rD)+'">'+pct(c.pDren)+'</td><td class="'+claseRango(c.pEjec,rE)+'">'+pct(c.pEjec)+'</td><td>'+fmt(c.piloto,1)+'</td><td>'+v(num(x.prog)===null?'':Math.round(num(x.prog)*10)/10)+'</td>'+
+       '<td>'+v(x.hum)+'</td><td>'+v(x.g)+'</td><td>'+v(x.pulso)+'</td><td>'+v(x.pulsos)+'</td><td>'+v(x.ceB)+'</td><td>'+v(x.phB)+'</td><td>'+v(x.ceE)+'</td><td>'+v(x.phE)+'</td><td>'+v(x.ceD)+'</td><td>'+v(x.phD)+'</td>'+
+       '<td style="text-align:left">'+esc(x.nota||'')+'</td><td>'+etqSem(f)+'</td></tr>'; }); });
   cont.innerHTML = n? h+'</tbody></table>' : '<div class="nd" style="padding:20px">Sin registros en esta selección</div>';
   return n;
 }
@@ -1198,6 +1233,41 @@ document.addEventListener('click',e=>{
   const ir=e.target.closest('[data-ir]'); if(ir){ $(ir.dataset.ir).scrollIntoView({behavior:'smooth'}); return; }
   if(e.target.id==='modalDet') $('modalDet').classList.remove('on');
 });
+
+/* ---------- Pestaña Datos: tabla por fecha y descarga a Excel ---------- */
+let DT=null;
+function pintarDatos(inicio){
+  const fs=fechasTodas();
+  if(inicio && (!DT || DT.f!==fechaActual)) DT={f:fechaActual, desde:fechaActual, hasta:fechaActual, b:DT?DT.b:''};
+  if(!DT) DT={f:fechaActual, desde:fechaActual, hasta:fechaActual, b:''};
+  $('dDesde').value=DT.desde; $('dHasta').value=DT.hasta;
+  $('dBloque').innerHTML='<option value="">Todos los bloques</option>'+bloques().map(bl=>'<option'+(bl.b===DT.b?' selected':'')+' value="'+esc(bl.b)+'">Bloque '+esc(bl.b)+'</option>').join('');
+  const fechas=fs.filter(f=>f>=DT.desde&&f<=DT.hasta);
+  const ids=DB.config.valvulas.filter(v=>!DT.b||v.b===DT.b).map(v=>v.id);
+  const n=tablaSel($('dTabla'), fechas, ids);
+  // resumen de lo que se está viendo
+  let d=0,pd=0,pe=0,pr=0,fuera=0; const rD=DB.config.rangoDren, rE=DB.config.rangoEjec;
+  fechas.forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(!x) return; const c=calcFila(x);
+    if(c.piloto!==null&&num(x.drenado)!==null){ d+=num(x.drenado); pd+=c.piloto; } if(c.piloto!==null&&num(x.prog)){ pe+=c.piloto; pr+=num(x.prog); }
+    if((c.pDren!==null&&claseRango(c.pDren,rD)!=='ok')||(c.pEjec!==null&&claseRango(c.pEjec,rE)!=='ok')) fuera++; }); });
+  const pD=pd?d/pd*100:null, pE=pr?pe/pr*100:null;
+  $('dRes').innerHTML='<div><span>Días con datos</span><b>'+fechas.filter(f=>ids.some(id=>{ const x=regDe(f).filas[id]; return x&&num(x.colector)!==null; })).length+'</b></div>'+
+    '<div><span>Filas</span><b>'+n+'</b></div><div><span>% Drenaje</span><b style="color:'+colorR(pD,rD)+'">'+pct(pD)+'</b></div><div><span>% Ejecución</span><b style="color:'+colorR(pE,rE)+'">'+pct(pE)+'</b></div>';
+  const rango=DT.desde===DT.hasta? fechaLarga(DT.desde) : DT.desde.slice(8)+'/'+DT.desde.slice(5,7)+' al '+DT.hasta.slice(8)+'/'+DT.hasta.slice(5,7)+'/'+DT.hasta.slice(0,4);
+  $('dInfo').textContent=(FINCA?'Finca '+FINCA+' · ':'')+(DT.b?'Bloque '+DT.b+' · ':'')+rango+(fuera?' · '+fuera+' fuera de meta':'');
+  $('dXls').disabled=!n;
+}
+['dDesde','dHasta','dBloque'].forEach(id=>$(id).addEventListener('change',()=>{
+  DT.desde=$('dDesde').value||DT.desde; DT.hasta=$('dHasta').value||DT.hasta; DT.b=$('dBloque').value;
+  if(DT.hasta<DT.desde){ if(id==='dDesde') DT.hasta=DT.desde; else DT.desde=DT.hasta; }
+  pintarDatos(); }));
+document.querySelector('.drap').addEventListener('click',e=>{ const b=e.target.closest('[data-dr]'); if(!b) return; const k=b.dataset.dr, fs=fechasTodas();
+  if(k==='dia'){ DT.desde=DT.hasta; }
+  else if(k==='todo'){ DT.desde=fs[0]||fechaActual; DT.hasta=fs[fs.length-1]||fechaActual; }
+  else { const d=new Date(DT.hasta+'T12:00'); d.setDate(d.getDate()-(+k)+1); DT.desde=iso(d); }
+  pintarDatos(); });
+$('dXls').onclick=()=>{ const fechas=fechasTodas().filter(f=>f>=DT.desde&&f<=DT.hasta), ids=DB.config.valvulas.filter(v=>!DT.b||v.b===DT.b).map(v=>v.id);
+  exportarXLS(fechas, 'Riego_'+slug()+'_'+(DT.b?'B'+DT.b+'_':'')+DT.desde+(DT.hasta!==DT.desde?'_a_'+DT.hasta:''), ids); };
 
 /* ---------- Ajustes rápidos: programa y goteros ---------- */
 let ajModo=null;
@@ -1466,7 +1536,8 @@ async function sincronizar(manual){
     });
     if(cambios){ persistir();
       const escribiendo=document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.closest('main');
-      if(cambioDia && !escribiendo && !sucio){ const f=fechaActual; fechaActual=null; abrirFecha(f); } else { pintarCal(); pintarHistorial(); } }
+      if(cambioDia && !escribiendo && !sucio){ const f=fechaActual; fechaActual=null; abrirFecha(f); } else { pintarCal(); pintarHistorial(); }
+      if(tabActual()==='dat') pintarDatos(); }
     SYNC.ultimo=new Date();
     if(manual) alerta('Sincronizado con Google Sheets'+(cambios?' · '+cambios+' cambios descargados':''));
   }catch(e){ SYNC.error=String(e.message||e); if(manual) alerta('No se pudo sincronizar: '+SYNC.error); }
@@ -1564,6 +1635,7 @@ function filasExport(fechas, soloIds){
     const orden = DB.config.valvulas.map(v=>v.id).filter(id=>r.filas[id]).concat(Object.keys(r.filas).filter(id=>!DB.config.valvulas.find(v=>v.id===id)));
     orden.filter(id=>!soloIds||soloIds.includes(id)).forEach(id=>{
       const f=r.filas[id], c=calcFila(f);
+      if(num(f.colector)===null && num(f.drenado)===null) return;   // válvulas sin lectura no van al Excel
       out.push([etqSem(fe),fe,DB.config.finca,DB.config.cultivo,r.horaIni,r.horaFin,f.b,f.v,num(f.g),num(f.pulso),num(f.pulsos),num(f.prog),num(f.hum),num(f.colector),
         c.piloto===null?null:Math.round(c.piloto*10)/10, num(f.drenado),
         c.pDren===null?null:Math.round(c.pDren*10)/1000, c.pEjec===null?null:Math.round(c.pEjec*10)/1000,
