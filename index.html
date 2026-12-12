@@ -557,7 +557,7 @@ const lsGet=k=>{ try{ return localStorage.getItem(KEYB+k); }catch(e){ return nul
 const FINCA = lsGet('_finca') || '';
 const KEY = KEYB+'::'+FINCA;
 /* URL del receptor en Google Sheets (Apps Script desplegado como aplicación web). Pegarla aquí o en Configuración. */
-const URL_SHEETS_DEFECTO = '';
+const URL_SHEETS_DEFECTO = 'https://script.google.com/macros/s/AKfycbz7JUxrcjhnkPVYuREXf167w6ADP382uJoEZ9N3D40-euiIlNN402XW9YH6JH4rCNsY/exec';
 
 /* La app no trae datos de ninguna finca: válvulas, goteros, programado y registros llegan desde Google Sheets. */
 function seedConfig(){
