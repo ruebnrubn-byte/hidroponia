@@ -761,7 +761,7 @@ function estadoBloque(bl, r){
     if(num(f.colector)!==null && num(f.drenado)!==null) llenas++;
     if(c.pDren!==null && claseRango(c.pDren,DB.config.rangoDren)!=='ok') alerta=true;
     if(c.pEjec!==null && claseRango(c.pEjec,DB.config.rangoEjec)!=='ok') alerta=true;
-    if(c.piloto!==null && num(f.drenado)!==null){ sD+=num(f.drenado); sPD+=c.piloto; }
+    if(c.piloto!==null && sinCero(f.drenado)!==null){ sD+=num(f.drenado); sPD+=c.piloto; }
     if(c.piloto!==null && num(f.prog)){ sP+=c.piloto; sPr+=num(f.prog); }
   });
   const st = llenas===0 ? '' : llenas<bl.ids.length ? 'md' : (alerta?'wr':'dn');
@@ -938,7 +938,7 @@ function historia(n){ return fechasTodas().filter(f=>f<=fechaActual).slice(-n).m
 function agg(r, ids){
   let d=0,pd=0,pe=0,pr=0,pil=0,prg=0,np=0,nr=0,h=0,nh=0;
   ids.forEach(id=>{ const f=r&&r.filas[id]; if(!f) return; const c=calcFila(f);
-    if(c.piloto!==null){ pil+=c.piloto; np++; if(num(f.drenado)!==null){ d+=num(f.drenado); pd+=c.piloto; } if(num(f.prog)){ pe+=c.piloto; pr+=num(f.prog); } }
+    if(c.piloto!==null){ pil+=c.piloto; np++; if(sinCero(f.drenado)!==null){ d+=num(f.drenado); pd+=c.piloto; } if(num(f.prog)){ pe+=c.piloto; pr+=num(f.prog); } }
     if(num(f.prog)!==null){ prg+=num(f.prog); nr++; }
     if(sinCero(f.hum)!==null){ h+=num(f.hum); nh++; } });
   return {dren: pd? d/pd*100:null, ejec: pr? pe/pr*100:null, piloto: np? pil/np:null, prog: nr? prg/nr:null, hum: nh? h/nh:null};
@@ -1269,7 +1269,7 @@ function pintarDatos(inicio){
   // resumen de lo que se está viendo
   let d=0,pd=0,pe=0,pr=0,fuera=0; const rD=DB.config.rangoDren, rE=DB.config.rangoEjec;
   fechas.forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(!x) return; const c=calcFila(x);
-    if(c.piloto!==null&&num(x.drenado)!==null){ d+=num(x.drenado); pd+=c.piloto; } if(c.piloto!==null&&num(x.prog)){ pe+=c.piloto; pr+=num(x.prog); }
+    if(c.piloto!==null&&sinCero(x.drenado)!==null){ d+=num(x.drenado); pd+=c.piloto; } if(c.piloto!==null&&num(x.prog)){ pe+=c.piloto; pr+=num(x.prog); }
     if((c.pDren!==null&&claseRango(c.pDren,rD)!=='ok')||(c.pEjec!==null&&claseRango(c.pEjec,rE)!=='ok')) fuera++; }); });
   const pD=pd?d/pd*100:null, pE=pr?pe/pr*100:null;
   $('dRes').innerHTML='<div><span>Días con datos</span><b>'+fechas.filter(f=>ids.some(id=>{ const x=regDe(f).filas[id]; return x&&num(x.colector)!==null; })).length+'</b></div>'+
@@ -1392,7 +1392,7 @@ function resumen(r){
   let sProg=0,sPil=0,sPilD=0,sDren=0,sCol=0,nCol=0,nReg=0,nV=0,fueraD=0,fueraE=0,sPulso=0,nPulso=0;
   Object.values(r.filas).forEach(f=>{
     nV++;
-    const c = calcFila(f), prog=num(f.prog), col=num(f.colector), dr=num(f.drenado), pu=num(f.pulso);
+    const c = calcFila(f), prog=num(f.prog), col=num(f.colector), dr=sinCero(f.drenado), pu=num(f.pulso);
     if(pu!==null){sPulso+=pu;nPulso++;}
     if(col!==null){ nReg++; if(col!==0){ sCol+=col; nCol++; } }
     if(c.piloto!==null && prog){ sPil+=c.piloto; sProg+=prog; }
