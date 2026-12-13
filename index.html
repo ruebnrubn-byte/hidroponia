@@ -1002,7 +1002,7 @@ function pintarPant3(){
   if(ceros.length){
     const gr=CAMPOS_CERO.map(([k,nom])=>{
       const vs=DB.config.valvulas.filter(v=>rec.filas[v.id] && num(rec.filas[v.id][k])===0).map(v=>({id:v.id, r:rachaCero(v.id,k)})).sort((x,y)=>y.r-x.r);
-      return vs.length ? grupoAlc('cero_'+k,'a','Válvulas con '+nom.charAt(0).toLowerCase()+nom.slice(1)+' en 0', vs.length,
+      return vs.length ? grupoAlc('cero_'+k,'a','Válvulas sin dato de '+({drenado:'drenaje'}[k]||(k.startsWith('ce')||k.startsWith('ph')?nom:nom.toLowerCase())), vs.length,
         vs.map(c=>'<button class="ar" data-det="'+c.id+'" style="grid-template-columns:minmax(0,1fr) auto 12px"><span>'+esc(nombreV(c.id))+'</span>'+etqRacha(c.r)+'<i>›</i></button>').join(''), false) : '';
     }).join('');
     h+='<section class="rg-sec" id="secCero"><header><h3>Datos en 0</h3><span class="s">No entran a los promedios · días seguidos en 0 · toca un grupo para abrirlo o cerrarlo</span></header><div class="rg-cero">'+gr+'</div></section>';
