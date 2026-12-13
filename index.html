@@ -214,6 +214,13 @@ body:not(.cel) #pant3 .bnav, body:not(.cel) #p3BtnsCard{display:none}
 .alc{border:1px solid #eef1ef;border-radius:10px;overflow:hidden}
 .alc h4{margin:0;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between}
 .alc h4.r{background:var(--rojo2);color:var(--rojo)}.alc h4.a{background:var(--amb2);color:var(--amb)}
+.alc>summary{list-style:none;cursor:pointer;margin:0;padding:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+.alc>summary::-webkit-details-marker{display:none}
+.alc>summary.r{background:var(--rojo2);color:var(--rojo)}.alc>summary.a{background:var(--amb2);color:var(--amb)}
+.alc>summary .n{display:flex;align-items:center;gap:8px}
+.alc>summary .n::after{content:'▾';font-size:12px;transition:transform .15s}
+.alc:not([open])>summary .n::after{transform:rotate(-90deg)}
+.rg-cero{display:grid;gap:8px}
 .alc .lst{max-height:300px;overflow:auto}
 .ar{display:grid;grid-template-columns:minmax(0,1fr) auto 52px 18px 12px;align-items:center;gap:6px;width:100%;padding:8px 10px;border:0;border-top:1px solid #eef1ef;border-radius:0;background:#fff;color:var(--txt);font-weight:500;font-size:14px;text-align:left}
 .ar:first-child{border-top:0}
@@ -931,6 +938,11 @@ function datosEnCero(r){
     if(campos.length) out.push({id:v.id, campos:campos.map(c=>c[1]), r:Math.max(...campos.map(([k])=>rachaCero(v.id,k)))}); });
   return out.sort((a,b)=>b.r-a.r);
 }
+const grpAbierto={};
+function grupoAlc(key, cls, titulo, n, cuerpo, abiertoDef){
+  const ab = key in grpAbierto ? grpAbierto[key] : abiertoDef;
+  return '<details class="alc" data-grp="'+key+'"'+(ab?' open':'')+'><summary class="'+cls+'"><span>'+titulo+'</span><span class="n">'+n+'</span></summary><div class="lst">'+cuerpo+'</div></details>';
+}
 const etqRacha=n=>'<span class="rch'+(n>=3?' r3':n===2?' r2':'')+'" title="Registros seguidos con esta alerta">'+n+(n===1?' día':' días')+'</span>';
 function regDe(f){ return f===fechaActual ? rec : DB.registros[f]; }
 function fechasTodas(){ const s=new Set(Object.keys(DB.registros)); if(rec) s.add(fechaActual); return [...s].sort(); }
@@ -987,12 +999,18 @@ function pintarPant3(){
      '<div><span>Ejecución riego</span><b>'+pct(s.pEjec)+' '+tE.f+'</b><small>Meta '+rE[0]+'–'+rE[1]+'%</small></div>'+
      '<div><span>Válvulas</span><b>'+s.nReg+'/'+s.nV+'</b><small>registradas</small></div></div>'+
      '<div class="rg-c"'+(ceros.length?' style="grid-template-columns:repeat(4,minmax(0,1fr))"':'')+'><button data-ir="secAl"><b style="color:var(--rojo)">'+ejec.length+'</b><span>Alertas ejecución</span></button><button data-ir="secAl"><b style="color:var(--amb)">'+bajos.length+'</b><span>Drenaje &lt; '+rD[0]+'%</span></button><button data-ir="secAl"><b style="color:var(--rojo)">'+altos.length+'</b><span>Drenaje &gt; '+rD[1]+'%</span></button>'+(ceros.length?'<button data-ir="secCero"><b style="color:var(--amb)">'+ceros.length+'</b><span>Datos en 0</span></button>':'')+'</div></div>';
-  if(ceros.length) h+='<section class="rg-sec" id="secCero"><header><h3>Datos en 0</h3><span class="s">No entran a los promedios · días seguidos en 0 · toca para ver el detalle</span></header><div class="alc"><h4 class="a"><span>Válvulas con lecturas en 0</span><span>'+ceros.length+'</span></h4><div class="lst">'+
-    ceros.map(c=>'<button class="ar" data-det="'+c.id+'" style="grid-template-columns:minmax(0,1fr) auto 12px"><span>'+esc(nombreV(c.id))+'<br><small style="color:var(--amb);font-weight:600">'+esc(c.campos.join(', '))+' en 0</small></span>'+etqRacha(c.r)+'<i>›</i></button>').join('')+'</div></div></section>';
+  if(ceros.length){
+    const gr=CAMPOS_CERO.map(([k,nom])=>{
+      const vs=DB.config.valvulas.filter(v=>rec.filas[v.id] && num(rec.filas[v.id][k])===0).map(v=>({id:v.id, r:rachaCero(v.id,k)})).sort((x,y)=>y.r-x.r);
+      return vs.length ? grupoAlc('cero_'+k,'a','Válvulas con '+nom.charAt(0).toLowerCase()+nom.slice(1)+' en 0', vs.length,
+        vs.map(c=>'<button class="ar" data-det="'+c.id+'" style="grid-template-columns:minmax(0,1fr) auto 12px"><span>'+esc(nombreV(c.id))+'</span>'+etqRacha(c.r)+'<i>›</i></button>').join(''), false) : '';
+    }).join('');
+    h+='<section class="rg-sec" id="secCero"><header><h3>Datos en 0</h3><span class="s">No entran a los promedios · días seguidos en 0 · toca un grupo para abrirlo o cerrarlo</span></header><div class="rg-cero">'+gr+'</div></section>';
+  }
   h+='<section class="rg-sec" id="secAl"><header><h3>Alertas del día</h3><span class="s">Días seguidos con la alerta · toca una válvula para su detalle</span></header><div class="rg-al">'+
-     '<div class="alc"><h4 class="r"><span>Ejecución fuera de '+rE[0]+'–'+rE[1]+'%</span><span>'+ejec.length+'</span></h4><div class="lst">'+filas(ejec,rE,'Todas en rango')+'</div></div>'+
-     '<div class="alc"><h4 class="a"><span>Drenaje bajo &lt; '+rD[0]+'%</span><span>'+bajos.length+'</span></h4><div class="lst">'+filas(bajos,rD,'Ninguna por debajo')+'</div></div>'+
-     '<div class="alc"><h4 class="r"><span>Drenaje alto &gt; '+rD[1]+'%</span><span>'+altos.length+'</span></h4><div class="lst">'+filas(altos,rD,'Ninguna por encima')+'</div></div></div></section>';
+     grupoAlc('al_ejec','r','Ejecución fuera de '+rE[0]+'–'+rE[1]+'%',ejec.length,filas(ejec,rE,'Todas en rango'),true)+
+     grupoAlc('al_bajo','a','Drenaje bajo &lt; '+rD[0]+'%',bajos.length,filas(bajos,rD,'Ninguna por debajo'),true)+
+     grupoAlc('al_alto','r','Drenaje alto &gt; '+rD[1]+'%',altos.length,filas(altos,rD,'Ninguna por encima'),true)+'</div></section>';
   h+=ev.map(t=>'<div class="evf"><b>Posible evento general de riego</b><span>'+esc(t)+'</span><small>Revisar el sistema antes de ajustar válvula por válvula.</small></div>').join('');
   const sa=ce.sems[ce.sems.length-1];
   h+='<details class="rg-sec cep2"><summary><span><b>CE y pH · medición semanal</b><small>Semana '+sa.sem+' · '+(sa.hay?sa.n+'/'+sa.de+' válvulas medidas':'sin registros')+(ce.alertas.length?' · <em>'+ce.alertas.length+' alertas</em>':'')+'</small></span><i>▾</i></summary><div class="cepb">'+
@@ -1003,6 +1021,7 @@ function pintarPant3(){
      '<div class="bsel" id="tbSel"><button data-tbi="-1" class="fin"><b>Toda la finca</b><small>'+pct(s.pDren)+'</small></button>'+bls.map((bl,i)=>{ const a=agg(rec,bl.ids); return '<button data-tbi="'+i+'" class="'+claseRango(a.dren,rD)+'"><b>B'+esc(bl.b)+'</b><small>'+pct(a.dren)+'</small></button>'; }).join('')+'</div><div id="tbCuerpo"></div></section>';
   h+='<p class="nota" style="display:block">Flechas: ↑ sube, ↓ baja, → estable (menos de 3 puntos) frente al promedio de los 3 registros anteriores. Roja si se aleja de la meta, verde si se acerca.</p></div>';
   $('p3Res').innerHTML=h;
+  document.querySelectorAll('#p3Res details.alc').forEach(d=>d.addEventListener('toggle',()=>{ grpAbierto[d.dataset.grp]=d.open; }));
   $('bCompartir').onclick=compartirResumen;
   $('fdFecha').onchange=()=>{ if($('fdFecha').value) abrirFecha($('fdFecha').value); };
   $('fdPrev').onclick=()=>{ if(ix>0) abrirFecha(fs[ix-1]); };
@@ -1251,7 +1270,7 @@ function detalleBloque(b){
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-det]'); if(d && (d.closest('#p3Res')||d.closest('#modalDet')) && !e.target.closest('[data-detb]')){ detalleValvula(d.dataset.det); return; }
   const b=e.target.closest('[data-detb]'); if(b){ detalleBloque(b.dataset.detb); return; }
-  const ir=e.target.closest('[data-ir]'); if(ir){ $(ir.dataset.ir).scrollIntoView({behavior:'smooth'}); return; }
+  const ir=e.target.closest('[data-ir]'); if(ir){ const sec=$(ir.dataset.ir); sec.querySelectorAll('details.alc').forEach(d=>d.open=true); sec.scrollIntoView({behavior:'smooth'}); return; }
   if(e.target.id==='modalDet') $('modalDet').classList.remove('on');
 });
 
