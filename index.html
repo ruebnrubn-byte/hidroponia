@@ -400,18 +400,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .vl input{width:100%;min-width:0;height:42px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--borde);border-radius:8px;padding:0;background:#fff;color:var(--txt)}
 .vl input:focus{outline:2px solid var(--verde);outline-offset:-1px;background:#fffbe6}
 .vl input.cero{background:var(--amb2);border-color:#efd39b}
-.vl .l2{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.vl .l2{display:flex;align-items:center;gap:6px;margin-top:8px}
 .vl .et{font-size:12px;color:var(--sub);font-weight:600;min-width:2.6em}
-.vl .l2 .et{min-width:0}
-.vl .hm{display:flex;gap:5px}
-.vl .hm button{width:44px;padding:9px 0;font-size:15px;border-radius:7px;border:1px solid var(--borde);color:var(--txt);background:#fff;font-weight:600}
+.vl .hw>span{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.vl .l2{align-items:flex-end}
+.vl .hm{display:flex;gap:4px}
+.vl .hw{min-width:0;flex:0 1 auto}
+.vl .hm button{width:36px;height:34px;flex:0 1 36px;min-width:26px;padding:0;font-size:14px;border-radius:7px;border:1px solid var(--borde);color:var(--txt);background:#fff;font-weight:600}
 .vl .hm button.sel{background:var(--verde);border-color:var(--verde);color:#fff}
-.vl .pc{margin-left:auto;display:flex;gap:10px}
+.vl .pc{margin-left:auto;padding-left:6px;display:flex;gap:8px;flex:0 0 auto}
 .vl .pc span{font-size:11px;color:var(--sub);font-weight:600;text-align:center;line-height:1.1}
-.vl .pc b{display:block;font-size:16px;color:var(--txt);margin-top:2px}
+.vl .pc b{display:block;font-size:15px;color:var(--txt);margin-top:2px}
 .vl .pc b.ok{color:var(--ok)}.vl .pc b.bajo{color:var(--amb)}.vl .pc b.alto{color:var(--rojo)}
-.vl.cp{display:flex;gap:8px;align-items:center}
-.vl .cg{flex:1;min-width:0;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;align-items:center}
+.vl{display:flex;padding:0;overflow:hidden}
+.vl .vt{flex:0 0 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--verde2);color:var(--verde);font-size:19px;font-weight:800;line-height:1;border-right:1px solid #d9e8dd}
+.vl .vt small{font-size:10px;font-weight:600;margin-bottom:3px}
+.vl .vc2{flex:1;min-width:0;padding:8px 8px 8px 7px}
+.vl .cg{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;align-items:center}
+.vl .cg>span.et{text-align:left;padding-right:4px}
 .vl .cg>span{font-size:11px;color:var(--sub);font-weight:600;text-align:center}
 .vl .cg input{height:38px;font-size:16px}
 body.cel #tabs{padding:0 6px}
@@ -828,14 +834,14 @@ function pintarTarjetas(){
   const inp=(id,k)=>{ const f=rec.filas[id]; return '<input inputmode="decimal" data-k="'+k+'"'+(num(f[k])===0?' class="cero"':'')+' value="'+esc(vstr(f[k]))+'">'; };
   h+='<div class="sep">Lecturas</div><div class="vls">';
   bl.ids.forEach(id=>{ const f=rec.filas[id];
-    h+='<div class="vl" data-id="'+id+'"><div class="l1"><b class="vn">V'+esc(f.v||'–')+'</b>'+
+    h+='<div class="vl" data-id="'+id+'"><div class="vt"><small>Válv.</small>'+esc(f.v||'–')+'</div><div class="vc2"><div class="l1">'+
        '<label><span>Colector (cc)</span>'+inp(id,'colector')+'</label><label><span>Drenaje (L)</span>'+inp(id,'drenado')+'</label></div>'+
-       '<div class="l2"><span class="et">Humedad</span><div class="hm">'+[1,2,3].map(x=>'<button type="button" data-hum="'+x+'" class="'+(String(f.hum)===String(x)?'sel':'')+'">'+x+'</button>').join('')+'</div>'+
-       '<div class="pc"><span>Drenaje<b data-o="pdren">–</b></span><span>Ejecución<b data-o="pejec">–</b></span></div></div></div>'; });
+       '<div class="l2"><div class="hw"><span>Humedad</span><div class="hm">'+[1,2,3].map(x=>'<button type="button" data-hum="'+x+'" class="'+(String(f.hum)===String(x)?'sel':'')+'">'+x+'</button>').join('')+'</div></div>'+
+       '<div class="pc"><span>% Dren.<b data-o="pdren">–</b></span><span>% Ejec.<b data-o="pejec">–</b></span></div></div></div></div>'; });
   h+='</div><div class="sep">CE y pH</div><div class="vls">';
   bl.ids.forEach(id=>{ const f=rec.filas[id];
-    h+='<div class="vl cp" data-id="'+id+'"><b class="vn">V'+esc(f.v||'–')+'</b><div class="cg"><span></span><span>Balde</span><span>Emisor</span><span>Drenaje</span>'+
-       '<span class="et">CE</span>'+['ceB','ceE','ceD'].map(k=>inp(id,k)).join('')+'<span class="et">pH</span>'+['phB','phE','phD'].map(k=>inp(id,k)).join('')+'</div></div>'; });
+    h+='<div class="vl cp" data-id="'+id+'"><div class="vt"><small>Válv.</small>'+esc(f.v||'–')+'</div><div class="vc2"><div class="cg"><span></span><span>Balde</span><span>Emisor</span><span>Drenaje</span>'+
+       '<span class="et">CE</span>'+['ceB','ceE','ceD'].map(k=>inp(id,k)).join('')+'<span class="et">pH</span>'+['phB','phE','phD'].map(k=>inp(id,k)).join('')+'</div></div></div>'; });
   h+='</div><details class="nts"><summary>Notas por válvula</summary><table class="bt"><colgroup><col style="width:34px"><col></colgroup>'+
      bl.ids.map(id=>{ const f=rec.filas[id]; return '<tr data-id="'+id+'"><td class="v">'+esc(f.v||'–')+'</td><td><input type="text" data-k="nota" placeholder="seco, fumigación, gotero tapado…" value="'+esc(f.nota||'')+'" style="text-align:left;padding:0 8px"></td></tr>'; }).join('')+'</table></details></div></div>';
   $('listaTarjetas').innerHTML=h;
