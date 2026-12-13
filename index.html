@@ -1008,9 +1008,9 @@ function pintarPant3(){
     h+='<section class="rg-sec" id="secCero"><header><h3>Datos en 0</h3><span class="s">No entran a los promedios · días seguidos en 0 · toca un grupo para abrirlo o cerrarlo</span></header><div class="rg-cero">'+gr+'</div></section>';
   }
   h+='<section class="rg-sec" id="secAl"><header><h3>Alertas del día</h3><span class="s">Días seguidos con la alerta · toca una válvula para su detalle</span></header><div class="rg-al">'+
-     grupoAlc('al_ejec','r','Ejecución fuera de '+rE[0]+'–'+rE[1]+'%',ejec.length,filas(ejec,rE,'Todas en rango'),true)+
-     grupoAlc('al_bajo','a','Drenaje bajo &lt; '+rD[0]+'%',bajos.length,filas(bajos,rD,'Ninguna por debajo'),true)+
-     grupoAlc('al_alto','r','Drenaje alto &gt; '+rD[1]+'%',altos.length,filas(altos,rD,'Ninguna por encima'),true)+'</div></section>';
+     grupoAlc('al_ejec','r','Ejecución fuera de '+rE[0]+'–'+rE[1]+'%',ejec.length,filas(ejec,rE,'Todas en rango'),!document.body.classList.contains('cel'))+
+     grupoAlc('al_bajo','a','Drenaje bajo &lt; '+rD[0]+'%',bajos.length,filas(bajos,rD,'Ninguna por debajo'),!document.body.classList.contains('cel'))+
+     grupoAlc('al_alto','r','Drenaje alto &gt; '+rD[1]+'%',altos.length,filas(altos,rD,'Ninguna por encima'),!document.body.classList.contains('cel'))+'</div></section>';
   h+=ev.map(t=>'<div class="evf"><b>Posible evento general de riego</b><span>'+esc(t)+'</span><small>Revisar el sistema antes de ajustar válvula por válvula.</small></div>').join('');
   const sa=ce.sems[ce.sems.length-1];
   h+='<details class="rg-sec cep2"><summary><span><b>CE y pH · medición semanal</b><small>Semana '+sa.sem+' · '+(sa.hay?sa.n+'/'+sa.de+' válvulas medidas':'sin registros')+(ce.alertas.length?' · <em>'+ce.alertas.length+' alertas</em>':'')+'</small></span><i>▾</i></summary><div class="cepb">'+
