@@ -390,6 +390,37 @@ body.cel label.f input, body.cel label.f select{font-size:16px}
   .firmas div{border-top:1px solid #000;width:200px;padding-top:4px}
   select{appearance:none}
 }
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.vls{display:grid;gap:8px}
+.vl{border:1px solid #eef1ef;border-radius:10px;padding:8px}
+.vl .vn{font-size:16px;color:var(--verde);min-width:2.6em}
+.vl .l1{display:flex;align-items:flex-end;gap:8px}
+.vl label{flex:1;min-width:0;display:block}
+.vl label span{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl input{width:100%;min-width:0;height:42px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--borde);border-radius:8px;padding:0;background:#fff;color:var(--txt)}
+.vl input:focus{outline:2px solid var(--verde);outline-offset:-1px;background:#fffbe6}
+.vl input.cero{background:var(--amb2);border-color:#efd39b}
+.vl .l2{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.vl .et{font-size:12px;color:var(--sub);font-weight:600;min-width:2.6em}
+.vl .l2 .et{min-width:0}
+.vl .hm{display:flex;gap:5px}
+.vl .hm button{width:44px;padding:9px 0;font-size:15px;border-radius:7px;border:1px solid var(--borde);color:var(--txt);background:#fff;font-weight:600}
+.vl .hm button.sel{background:var(--verde);border-color:var(--verde);color:#fff}
+.vl .pc{margin-left:auto;display:flex;gap:10px}
+.vl .pc span{font-size:11px;color:var(--sub);font-weight:600;text-align:center;line-height:1.1}
+.vl .pc b{display:block;font-size:16px;color:var(--txt);margin-top:2px}
+.vl .pc b.ok{color:var(--ok)}.vl .pc b.bajo{color:var(--amb)}.vl .pc b.alto{color:var(--rojo)}
+.vl.cp{display:flex;gap:8px;align-items:center}
+.vl .cg{flex:1;min-width:0;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;align-items:center}
+.vl .cg>span{font-size:11px;color:var(--sub);font-weight:600;text-align:center}
+.vl .cg input{height:38px;font-size:16px}
+body.cel #tabs{padding:0 6px}
+body.cel #tabs button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
+body.cel #tabs .lg{display:none}
+body.cel .bk .cab{flex-direction:column;align-items:flex-start;gap:6px}
+body.cel[data-p="2"] .barra{padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+body.cel .barra span{font-size:10px}
+body.cel .barra b{font-size:15px}
 </style>
 </head>
 <body>
@@ -402,7 +433,7 @@ body.cel label.f input, body.cel label.f select{font-size:16px}
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="estado" id="estado">Sin cambios</div><button class="sync" id="syncEstado" type="button">…</button></div>
 </header>
 <div id="toast"></div>
-<nav id="tabs" class="no-print"><button data-tab="reg" class="sel">Registro</button><button data-tab="res">Resumen gerencial</button><button data-tab="dat">Datos</button></nav>
+<nav id="tabs" class="no-print"><button data-tab="reg" class="sel">Registro</button><button data-tab="res">Resumen<span class="lg"> gerencial</span></button><button data-tab="dat">Datos</button></nav>
 
 <main>
   <!-- CALENDARIO -->
@@ -477,7 +508,7 @@ body.cel label.f input, body.cel label.f select{font-size:16px}
           <th rowspan="2">Humedad organoléptica (1-3)</th>
           <th rowspan="2">Vol. real riego colector (gotero cc)</th>
           <th rowspan="2" class="calc">Vol. riego cama piloto ejecutado (L)</th>
-          <th rowspan="2">Vol. riego cama piloto drenado (L)</th>
+          <th rowspan="2">Vol. riego cama piloto drenaje (L)</th>
           <th rowspan="2" class="calc">% Drenaje</th>
           <th rowspan="2" class="new">% Ejecución riego</th>
           <th colspan="2">Prueba de balde</th>
@@ -499,7 +530,7 @@ body.cel label.f input, body.cel label.f select{font-size:16px}
     <span class="lg-alto">Sobre el rango</span>
   </div>
   <p class="nota no-print">
-    <b>Cálculos:</b> Vol. cama piloto = (No. goteros × Vol. real colector) / 1000 · % Drenaje = Vol. drenado / Vol. cama piloto · % Ejecución = Vol. cama piloto / Vol. programado.<br>
+    <b>Cálculos:</b> Vol. cama piloto = (No. goteros × Vol. real colector) / 1000 · % Drenaje = Vol. drenaje / Vol. cama piloto · % Ejecución = Vol. cama piloto / Vol. programado.<br>
     <b>Vol. programado</b> se calcula solo como Vol. pulso × No. pulsos. Si lo escribes a mano queda fijo (en negrita); si borras la celda vuelve al cálculo automático.<br>
     <b>Enter</b> baja a la siguiente válvula en la misma columna. Los datos se guardan solos en este equipo/navegador.
   </p>
@@ -794,16 +825,18 @@ function pintarTarjetas(){
   let h='<div class="bk"><div class="cab"><div><b>Bloque '+esc(bl.b)+'</b><small>'+(gots.length===1?esc(gots[0])+' got.':'goteros varios')+' · '+bl.ids.length+' válv.</small></div>'+
     '<div class="chips"><span class="chip" id="bkD">Dren –</span><span class="chip" id="bkE">Ejec –</span></div></div><div class="cuerpo">';
   h+='<div class="prg"><span id="bkPrg">Programa: '+esc(resumenPrograma(bl))+'</span></div>';
-  h+='<div class="sep">Lecturas</div><table class="bt"><colgroup><col style="width:34px"><col><col><col style="width:96px"><col style="width:40px"><col style="width:42px"></colgroup>'+
-     '<tr><th>Válv.</th><th>Colector (cc)</th><th>Drenado (L)</th><th>Humedad</th><th>%Dr</th><th>%Ej</th></tr>';
+  const inp=(id,k)=>{ const f=rec.filas[id]; return '<input inputmode="decimal" data-k="'+k+'"'+(num(f[k])===0?' class="cero"':'')+' value="'+esc(vstr(f[k]))+'">'; };
+  h+='<div class="sep">Lecturas</div><div class="vls">';
   bl.ids.forEach(id=>{ const f=rec.filas[id];
-    h+='<tr data-id="'+id+'"><td class="v">'+esc(f.v||'–')+'</td>'+cel(id,'colector')+cel(id,'drenado')+
-       '<td><div class="hm">'+[1,2,3].map(x=>'<button type="button" data-hum="'+x+'" class="'+(String(f.hum)===String(x)?'sel':'')+'">'+x+'</button>').join('')+'</div></td>'+
-       '<td data-o="pdren"></td><td data-o="pejec"></td></tr>'; });
-  h+='</table><div class="sep">CE y pH</div><table class="bt"><colgroup><col style="width:34px"><col><col><col><col><col><col></colgroup>'+
-     '<tr><th>Válv.</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE dren.</th><th>pH dren.</th></tr>';
-  bl.ids.forEach(id=>{ const f=rec.filas[id]; h+='<tr data-id="'+id+'"><td class="v">'+esc(f.v||'–')+'</td>'+['ceB','phB','ceE','phE','ceD','phD'].map(k=>cel(id,k)).join('')+'</tr>'; });
-  h+='</table><details class="nts"><summary>Notas por válvula</summary><table class="bt"><colgroup><col style="width:34px"><col></colgroup>'+
+    h+='<div class="vl" data-id="'+id+'"><div class="l1"><b class="vn">V'+esc(f.v||'–')+'</b>'+
+       '<label><span>Colector (cc)</span>'+inp(id,'colector')+'</label><label><span>Drenaje (L)</span>'+inp(id,'drenado')+'</label></div>'+
+       '<div class="l2"><span class="et">Humedad</span><div class="hm">'+[1,2,3].map(x=>'<button type="button" data-hum="'+x+'" class="'+(String(f.hum)===String(x)?'sel':'')+'">'+x+'</button>').join('')+'</div>'+
+       '<div class="pc"><span>Drenaje<b data-o="pdren">–</b></span><span>Ejecución<b data-o="pejec">–</b></span></div></div></div>'; });
+  h+='</div><div class="sep">CE y pH</div><div class="vls">';
+  bl.ids.forEach(id=>{ const f=rec.filas[id];
+    h+='<div class="vl cp" data-id="'+id+'"><b class="vn">V'+esc(f.v||'–')+'</b><div class="cg"><span></span><span>Balde</span><span>Emisor</span><span>Drenaje</span>'+
+       '<span class="et">CE</span>'+['ceB','ceE','ceD'].map(k=>inp(id,k)).join('')+'<span class="et">pH</span>'+['phB','phE','phD'].map(k=>inp(id,k)).join('')+'</div></div>'; });
+  h+='</div><details class="nts"><summary>Notas por válvula</summary><table class="bt"><colgroup><col style="width:34px"><col></colgroup>'+
      bl.ids.map(id=>{ const f=rec.filas[id]; return '<tr data-id="'+id+'"><td class="v">'+esc(f.v||'–')+'</td><td><input type="text" data-k="nota" placeholder="seco, fumigación, gotero tapado…" value="'+esc(f.nota||'')+'" style="text-align:left;padding:0 8px"></td></tr>'; }).join('')+'</table></details></div></div>';
   $('listaTarjetas').innerHTML=h;
   $('bNext').textContent = bloqueIdx===bls.length-1 ? 'Terminar →' : 'Bloque '+bls[bloqueIdx+1].b+' →';
@@ -924,7 +957,7 @@ function racha(id, cond){
   for(const f of fs){ const x=regDe(f).filas[id]; if(!x||num(x.colector)===null) continue; if(cond(calcFila(x))) n++; else break; }
   return n;
 }
-const CAMPOS_CERO=[['colector','Colector'],['drenado','Drenado'],['hum','Humedad'],['ceE','CE emisor'],['ceD','CE drenaje'],['phE','pH emisor'],['phD','pH drenaje']];
+const CAMPOS_CERO=[['colector','Colector'],['drenado','Drenaje'],['hum','Humedad'],['ceE','CE emisor'],['ceD','CE drenaje'],['phE','pH emisor'],['phD','pH drenaje']];
 // Registros seguidos (hacia atrás) en que el campo quedó en 0
 function rachaCero(id, k){
   const fs=fechasTodas().filter(f=>f<=fechaActual).reverse(); let n=0;
@@ -1203,7 +1236,7 @@ function graficasSel(cont, fechas, ids, cfg, semanal){
 function tablaSel(cont, fechas, ids){
   const rD=DB.config.rangoDren, rE=DB.config.rangoEjec, v=x=>(x===''||x===null||x===undefined)?'':esc(vstr(x));
   const varios=fechas.length>1;
-  let h='<table><thead><tr>'+(varios?'<th>Fecha</th>':'')+'<th>Bloque</th><th>Válvula</th><th>Colector cc</th><th>Drenado L</th><th>% Drenaje</th><th>% Ejecución</th><th>Cama piloto L</th><th>Programado L</th><th>Humedad</th><th>Goteros</th><th>Vol. pulso</th><th>Pulsos</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE dren.</th><th>pH dren.</th><th>Nota</th><th>Semana</th></tr></thead><tbody>';
+  let h='<table><thead><tr>'+(varios?'<th>Fecha</th>':'')+'<th>Bloque</th><th>Válvula</th><th>Colector cc</th><th>Drenaje L</th><th>% Drenaje</th><th>% Ejecución</th><th>Cama piloto L</th><th>Programado L</th><th>Humedad</th><th>Goteros</th><th>Vol. pulso</th><th>Pulsos</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE dren.</th><th>pH dren.</th><th>Nota</th><th>Semana</th></tr></thead><tbody>';
   let n=0;
   fechas.slice().reverse().forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(!x||num(x.colector)===null) return; const c=calcFila(x); n++;
     h+='<tr>'+(varios?'<td>'+f.slice(8)+'/'+f.slice(5,7)+'/'+f.slice(0,4)+'</td>':'')+'<td>'+esc(x.b)+'</td><td><b>'+esc(x.v)+'</b></td><td'+(num(x.colector)===0?' class="cero"':'')+'>'+v(x.colector)+'</td><td'+(num(x.drenado)===0?' class="cero"':'')+'>'+v(x.drenado)+'</td>'+
@@ -1376,10 +1409,10 @@ function actualizarFila(id){
     o('pejec').textContent = c.pEjec===null?'':fmt(c.pEjec,0)+'%';
     o('pejec').className = 'out '+ce;
   }
-  document.querySelectorAll('#listaTarjetas tr[data-id="'+id+'"]').forEach(r=>{
+  document.querySelectorAll('#listaTarjetas [data-id="'+id+'"]').forEach(r=>{
     const d=r.querySelector('[data-o="pdren"]'), j=r.querySelector('[data-o="pejec"]');
-    if(d){ d.textContent=c.pDren===null?'–':fmt(c.pDren,0); d.className=cd; }
-    if(j){ j.textContent=c.pEjec===null?'–':fmt(c.pEjec,0); j.className=ce; }
+    if(d){ d.textContent=c.pDren===null?'–':fmt(c.pDren,0)+'%'; d.className=cd; }
+    if(j){ j.textContent=c.pEjec===null?'–':fmt(c.pEjec,0)+'%'; j.className=ce; }
   });
   actualizarBloque();
 }
@@ -1453,10 +1486,10 @@ function pintarKPIs(s){
     kpi('Válvulas fuera de rango', s.fueraD+' dren. · '+s.fueraE+' ejec.', 'revisar en la tabla', (s.fueraD+s.fueraE)?'var(--rojo)':'var(--ok)') +
     kpi('Duración riego', $('duracion').value||'–', (rec.horaIni||'--:--')+' a '+(rec.horaFin||'--:--'));
   $('barra').innerHTML =
-    '<div><span>Registradas</span><b>'+s.nReg+'/'+s.nV+'</b></div>'+
-    '<div><span>% Drenaje</span><b style="color:'+col(s.pDren,rD)+'">'+(s.pDren===null?'–':fmt(s.pDren,0)+'%')+'</b></div>'+
-    '<div><span>% Ejecución</span><b style="color:'+col(s.pEjec,rE)+'">'+(s.pEjec===null?'–':fmt(s.pEjec,0)+'%')+'</b></div>'+
-    '<div><span>Fuera rango</span><b style="color:'+((s.fueraD+s.fueraE)?'var(--rojo)':'var(--ok)')+'">'+(s.fueraD+s.fueraE)+'</b></div>';
+    '<div><span>Registro</span><b>'+s.nReg+'/'+s.nV+'</b></div>'+
+    '<div><span>% Dren.</span><b style="color:'+col(s.pDren,rD)+'">'+(s.pDren===null?'–':fmt(s.pDren,0)+'%')+'</b></div>'+
+    '<div><span>% Ejec.</span><b style="color:'+col(s.pEjec,rE)+'">'+(s.pEjec===null?'–':fmt(s.pEjec,0)+'%')+'</b></div>'+
+    '<div><span>Fuera</span><b style="color:'+((s.fueraD+s.fueraE)?'var(--rojo)':'var(--ok)')+'">'+(s.fueraD+s.fueraE)+'</b></div>';
 }
 function kpi(l,v,n,c){ return '<div class="kpi"><div class="l">'+l+'</div><div class="v" style="color:'+(c||'var(--txt)')+'">'+v+'</div><div class="n">'+n+'</div></div>'; }
 
@@ -1667,7 +1700,7 @@ window.addEventListener('beforeunload',()=>{ if(sucio) guardarAhora(); });
 
 /* ---------- Exportar Excel (SpreadsheetML: números reales, sin problemas de coma/punto) ---------- */
 const ENC = ['Semana','Fecha','Finca','Cultivo','Hora inicio','Hora final','Bloque','Válvula','No. goteros/cama','Vol. pulso/cama (L)','No. pulsos ejecutados',
-  'Vol. riego programado (L/cama)','Humedad organoléptica','Vol. real colector (cc)','Vol. cama piloto ejecutado (L)','Vol. cama piloto drenado (L)',
+  'Vol. riego programado (L/cama)','Humedad organoléptica','Vol. real colector (cc)','Vol. cama piloto ejecutado (L)','Vol. cama piloto drenaje (L)',
   '% Drenaje','% Ejecución riego','CE balde','pH balde','CE emisor','pH emisor','CE drenaje','pH drenaje','Nota válvula','Diligenció','Responsable','Observaciones'];
 function filasExport(fechas, soloIds){
   const out=[];
