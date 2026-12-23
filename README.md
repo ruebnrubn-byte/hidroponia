@@ -74,6 +74,7 @@ Así todos los celulares quedan conectados sin configurar nada. (También se pue
 El archivo de Google Sheets tiene estas pestañas:
 
 - **Parametros**: una fila por finca con cultivo y metas de drenaje y ejecución. **Es obligatoria**: la app no trae metas; si faltan, avisa y no muestra colores ni alertas. Solo se cambian aquí, no desde el celular.
+- **Papelera**: copia de los días que se borran o se cambian de fecha desde la app (debajo del calendario). Se crea sola. Para recuperar un día, copia sus filas de vuelta a **Registros <finca>**, sin las tres primeras columnas.
 - **Valvulas**: todas las fincas, bloques, válvulas, goteros y programado (una fila por válvula). Se puede editar aquí o desde la app (Riego programado, No. goteros, Válvulas); los cambios hechos en un celular llegan a la hoja y a los demás celulares.
 - **Registros <finca>**: una pestaña por finca, con una fila por válvula y día: colector (lisímetro), cama piloto, drenado, % drenaje, % ejecución, humedad, CE, pH, nota y quién diligenció. Si corriges un valor aquí, la app lo toma en la siguiente sincronización.
 

@@ -488,6 +488,10 @@ body.cel header .hd2{margin-top:6px;row-gap:6px}
 .dt tr.gb th{position:sticky;left:0;top:auto;text-align:left;font-size:13px;background:#f1f6f3;color:var(--verde);padding:8px 6px;z-index:1}.dt tr.gb td{background:#f1f6f3}.dt tr.gb small{font-weight:500;color:var(--sub)}
 .dflt label,.dflt input,.dflt select{min-width:0;max-width:100%}.dflt input{-webkit-appearance:none;appearance:none}
 @media (max-width:760px){#tbCuerpo .bres{gap:4px 14px}#tbCuerpo .bres .bn{flex-basis:100%}#tbCuerpo .bres .peq{margin-left:auto}.met{width:100%}.met button{flex:1}#pDatos .dt th,#pDatos .dt td{padding-left:4px;padding-right:4px}#pDatos .dflt input,#pDatos .dflt select{font-size:14px;padding:8px 6px}}
+.dacc:not(:empty){border-top:1px solid #eef1ef;margin-top:12px;padding-top:10px}.dacc p{margin:0 0 8px;font-size:13px;color:var(--sub)}.dacc p b{color:var(--txt)}.dacc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dacc button{padding:11px 6px;font-size:14px}
+.dacc .del{color:var(--rojo);border-color:#e6b0aa}
+.box.chico{max-width:420px}.box.chico p{margin:8px 0;font-size:15px}.derr{color:var(--rojo);font-weight:600;min-height:1.3em}.dbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dbt button{padding:12px 6px;font-size:15px}.dbt .rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.box.chico input{font-size:17px;padding:10px}
 </style>
 </head>
 <body>
@@ -512,6 +516,7 @@ body.cel header .hd2{margin-top:6px;row-gap:6px}
     <div class="calw"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
     <div class="calg" id="calGrid"></div>
     <div class="call"><span class="c-full">Todos los bloques</span><span class="c-part">Algunos bloques</span><span class="c-sel">Día abierto</span></div>
+    <div class="dacc" id="diaAcc"></div>
   </section>
 
   <!-- ENCABEZADO DEL REGISTRO -->
@@ -646,6 +651,7 @@ body.cel header .hd2{margin-top:6px;row-gap:6px}
 <div class="modal" id="modalDet"><div class="box" id="detBody"></div></div>
 
 <!-- MODAL AJUSTES RÁPIDOS -->
+<div class="modal" id="modalDia"><div class="box chico" id="diaBox" role="dialog" aria-modal="true"></div></div>
 <div class="modal" id="modalAj">
   <div class="box">
     <h2 id="ajTit"></h2>
@@ -721,7 +727,7 @@ function cargar(){
   let d=null;
   try{ d = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
   if(!(d && d.config && d.registros)) d = {config:seedConfig(), registros:{}, pend:{}, cfgPend:false};
-  d.pend = d.pend || {};
+  d.pend = d.pend || {}; d.borr = d.borr || {};   // borr: días borrados que falta quitar de la hoja
   if(!d.dispositivo) d.dispositivo = 'cel-'+Math.random().toString(36).slice(2,8);
   return d;
 }
@@ -958,7 +964,50 @@ function pintarCal(){
     h+='<button type="button" data-f="'+f+'" class="'+cls+'">'+d+(r&&cls.match(/full|part/)?'<small>'+n+'/'+bls.length+'</small>':'')+'</button>';
   }
   $('calGrid').innerHTML=h;
+  pintarAcciones();
 }
+/* ---------- Cambiar la fecha o borrar un día completo ---------- */
+const CAMPOS_LECT=['colector','drenado','hum','ceB','phB','ceE','phE','ceD','phD'];
+const nLect=r=>r?Object.values(r.filas).filter(x=>CAMPOS_LECT.some(k=>num(x[k])!==null)).length:0;
+const cuantas=n=>n+(n===1?' válvula con datos':' válvulas con datos');
+const fechaCorta=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+function pintarAcciones(){
+  const c=$('diaAcc'); if(!c) return; const hay=!!DB.registros[fechaActual]||nLect(rec)>0;
+  c.innerHTML = hay ? '<p><b>'+esc(fechaCorta(fechaActual))+'</b> · '+cuantas(nLect(rec))+'</p><div><button type="button" data-dia="mover">Cambiar fecha</button><button type="button" class="del" data-dia="borrar">Borrar registros</button></div>' : '';
+}
+function quitarDia(f, motivo){
+  if(f===fechaActual){ clearTimeout(tGuardar); sucio=false; }
+  delete DB.registros[f]; delete DB.pend[f];
+  DB.borr[f]={borrado:new Date().toISOString(), motivo}; persistir();
+}
+function cerrarDia(){ $('modalDia').classList.remove('on'); }
+function pedirBorrar(f){
+  if(sucio) guardarAhora();
+  const n=nLect(DB.registros[f]);
+  $('diaBox').innerHTML='<h2>¿Borrar los registros de este día?</h2><p><b>'+esc(fechaCorta(f))+'</b><br>'+cuantas(n)+' de la finca '+esc(FINCA)+'.</p><p class="nota" style="display:block">Se borra en la app, en la hoja de Google y en los demás celulares. Queda una copia en la pestaña Papelera de la hoja.</p><div class="dbt"><button type="button" id="diaNo">Cancelar</button><button type="button" class="rojo" id="diaSi">Borrar el día</button></div>';
+  $('modalDia').classList.add('on'); $('diaNo').focus(); $('diaNo').onclick=cerrarDia;
+  $('diaSi').onclick=()=>{ quitarDia(f,'borrado'); cerrarDia(); abrirFecha(fechaActual); programarSync(300); alerta('Registros borrados: '+fechaCorta(f)); };
+}
+function pedirMover(f){
+  if(sucio) guardarAhora();
+  const hoy=iso(new Date());
+  $('diaBox').innerHTML='<h2>Cambiar la fecha</h2><p>'+cuantas(nLect(DB.registros[f]))+' del <b>'+esc(fechaCorta(f))+'</b> pasan al día que elijas.</p><label class="f">Fecha correcta <input type="date" id="diaNueva" max="'+hoy+'" value="'+f+'"></label><p class="derr" id="diaErr" role="alert"></p><div class="dbt"><button type="button" id="diaNo">Cancelar</button><button type="button" class="pri" id="diaSi">Cambiar fecha</button></div>';
+  $('modalDia').classList.add('on'); $('diaNo').onclick=cerrarDia; $('diaNueva').oninput=()=>{ $('diaErr').textContent=''; };
+  $('diaSi').onclick=async()=>{
+    const a=$('diaNueva').value, er=t=>{ $('diaErr').textContent=t; };
+    if(!a) return er('Elige la fecha correcta.'); if(a===f) return er('Es la misma fecha. Elige otra.'); if(a>hoy) return er('Ese día todavía no ha llegado.');
+    $('diaSi').disabled=true;
+    if(navigator.onLine && urlSheets() && !SYNC.corriendo){ er('Revisando la hoja…'); await sincronizar(); er(''); }   // por si otro celular ya registró ese día
+    if(!$('modalDia').classList.contains('on')) return;
+    $('diaSi').disabled=false;
+    if(!DB.registros[f]) return er('Ese día ya no tiene registros.');
+    if(nLect(DB.registros[a])) return er('El '+fechaCorta(a)+' ya tiene '+cuantas(nLect(DB.registros[a]))+'. Para no mezclarlos, revisa primero ese día.');
+    const r=JSON.parse(JSON.stringify(DB.registros[f])); r.fecha=a; r.guardado=new Date().toISOString();
+    DB.registros[a]=r; DB.pend[a]=true; quitarDia(f,'movido a '+a);
+    cerrarDia(); abrirFecha(a); programarSync(300); alerta('Los registros quedaron en el '+fechaCorta(a)); };
+}
+$('diaAcc').addEventListener('click',e=>{ const b=e.target.closest('[data-dia]'); if(b) (b.dataset.dia==='mover'?pedirMover:pedirBorrar)(fechaActual); });
+$('modalDia').addEventListener('click',e=>{ if(e.target.id==='modalDia') cerrarDia(); });
 $('calGrid').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(b) abrirFecha(b.dataset.f); });
 $('calPrev').onclick=()=>{ calM--; if(calM<0){calM=11;calY--;} pintarCal(); };
 $('calNext').onclick=()=>{ calM++; if(calM>11){calM=0;calY++;} pintarCal(); };
@@ -1645,16 +1694,16 @@ function pintarSelFinca(){
   $('fselAviso').textContent = !urlSheets() ? 'Falta conectar Google Sheets.' : (!lista.length ? 'Toca el estado de sincronización para traer las fincas de la hoja.' : (!FINCA ? 'Elige la finca para empezar.' : ''));
 }
 function marcarConfig(){ DB.config.actualizado=new Date().toISOString(); DB.cfgPend=true; persistir(); programarSync(); }
-function nPend(){ return Object.keys(DB.pend||{}).length + (DB.cfgPend?1:0); }
+function nPend(){ return Object.keys(DB.pend||{}).length + Object.keys(DB.borr||{}).length + (DB.cfgPend?1:0); }
 function pintarSync(){
   const el=$('syncEstado'); if(!el) return;
-  const n=Object.keys(DB.pend||{}).length;
+  const n=nPend()-(DB.cfgPend?1:0);
   let t, c;
   if(!urlSheets()){ t='Sin Google Sheets configurado'; c='sn'; }
   else if(!FINCA){ t='Elige la finca'; c='pe'; }
   else if(SYNC.corriendo){ t='Sincronizando…'; c='sy'; }
   else if(!navigator.onLine){ t='Sin conexión · '+(n? n+(n===1?' día pendiente':' días pendientes') : 'todo guardado en el celular'); c='of'; }
-  else if(SYNC.error){ t='No se pudo sincronizar · '+n+' pendientes'; c='er'; }
+  else if(SYNC.error){ t=/Falta actualizar/.test(SYNC.error)?'Falta actualizar el Apps Script':'No se pudo sincronizar · '+n+(n===1?' pendiente':' pendientes'); c='er'; }
   else if(n||DB.cfgPend){ t=(n||1)+(n===1?' día pendiente':' pendientes'); c='pe'; }
   else { t='Sincronizado'+(SYNC.ultimo?' '+SYNC.ultimo.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}):''); c='ok'; }
   el.textContent=t; el.className='sync '+c; el.title=SYNC.error||'';
@@ -1701,6 +1750,13 @@ async function sincronizar(manual){
       if(j0.config){ DB.config.rangoDren=j0.config.rangoDren; DB.config.rangoEjec=j0.config.rangoEjec; }
       await llamar({accion:'guardarConfig', finca:FINCA, config:Object.assign({},DB.config,{finca:FINCA}), dispositivo:DB.dispositivo});
       DB.cfgPend=false; persistir(); }
+    // días borrados o movidos: primero se quitan de la hoja, luego se sube lo pendiente
+    let sinBorrar='';
+    const bs=Object.entries(DB.borr);
+    if(bs.length) try{
+      await llamar({accion:'borrarDias', finca:FINCA, dispositivo:DB.dispositivo, dias:bs.map(([fecha,b])=>({fecha, borrado:b.borrado, motivo:b.motivo}))});
+      bs.forEach(([f,b])=>{ if(DB.borr[f]===b) delete DB.borr[f]; }); persistir();
+    }catch(e){ if(!/desconocida/i.test(e.message)) throw e; sinBorrar='Falta actualizar el Apps Script para borrar o mover días en la hoja'; }
     const fs=Object.keys(DB.pend).sort();
     for(let i=0;i<fs.length;i+=10){
       const lote=fs.slice(i,i+10).filter(f=>DB.registros[f]);
@@ -1715,17 +1771,21 @@ async function sincronizar(manual){
     if(j.config && j.config.valvulas && j.config.valvulas.length && !DB.cfgPend && canonCfg(j.config)!==canonCfg(DB.config)){
       DB.config=Object.assign(seedConfig(), j.config, {finca:FINCA}); cambios++; cambioDia=true; }
     Object.entries(j.dias||{}).forEach(([f,r])=>{
-      if(DB.pend[f]) return;                                   // lo del celular sin subir manda
+      if(DB.pend[f]||DB.borr[f]) return;                       // lo del celular sin subir manda
       if(!DB.registros[f] || canonDia(r)!==canonDia(DB.registros[f])){ DB.registros[f]=r; cambios++; if(f===fechaActual) cambioDia=true; }
     });
+    // días que otro celular borró o movió (la hoja ya no los tiene)
+    Object.entries(j.borrados||{}).forEach(([f,t])=>{ const r=DB.registros[f]; if(!r||DB.pend[f]||(j.dias||{})[f]||(r.guardado||'')>t) return;
+      delete DB.registros[f]; cambios++; if(f===fechaActual) cambioDia=true; });
     if(cambios){ persistir();
       const escribiendo=document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.closest('main');
       if(cambioDia && !escribiendo && !sucio){ const f=fechaActual; fechaActual=null; abrirFecha(f); } else { pintarCal(); pintarHistorial(); }
       if(tabActual()==='dat') pintarDatos(); }
+    if(sinBorrar) throw new Error(sinBorrar);
     SYNC.ultimo=new Date();
     if(manual) alerta('Sincronizado con Google Sheets'+(cambios?' · '+cambios+' cambios descargados':''));
   }catch(e){ SYNC.error=String(e.message||e); if(manual) alerta('No se pudo sincronizar: '+SYNC.error); }
-  finally{ SYNC.corriendo=false; pintarSync(); }
+  finally{ SYNC.corriendo=false; pintarSync(); if(!SYNC.error && nPend()) programarSync(); }
 }
 window.addEventListener('online',()=>programarSync(500));
 window.addEventListener('offline',pintarSync);
@@ -1800,12 +1860,8 @@ $('syncEstado').onclick = ()=>sincronizar(true);
 $('bImprimir').onclick = ()=>window.print();
 $('historial').addEventListener('click',e=>{
   const a=e.target.dataset.abrir, b=e.target.dataset.borrar;
-  if(a) { abrirFecha(a); window.scrollTo({top:0,behavior:'smooth'}); }
-  if(b && confirm('¿Eliminar el registro del '+fechaLarga(b)+'? No se puede deshacer.')){
-    delete DB.registros[b]; persistir();
-    if(b===fechaActual){ rec=nuevoRegistro(b); sucio=false; pintarTabla(); pintarEncabezado(); }
-    pintarHistorial();
-  }
+  if(a){ abrirFecha(a); window.scrollTo({top:0,behavior:'smooth'}); }
+  if(b) pedirBorrar(b);
 });
 window.addEventListener('beforeunload',()=>{ if(sucio) guardarAhora(); });
 
