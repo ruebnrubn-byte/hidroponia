@@ -174,7 +174,7 @@ body.cel .bbar{top:44px}
 .cs span{font-weight:700;color:var(--sub)}.cs b{font-size:13px}
 .cb{height:10px;background:var(--gris);border-radius:5px;overflow:hidden}.cb i{display:block;height:100%}
 .agr{display:flex;gap:4px;margin:0 0 10px}.agr button{padding:5px 14px;font-size:13px}.agr button.sel{background:var(--verde);color:#fff}
-@media (max-width:760px){ .crg{grid-template-columns:1fr} .cew{grid-template-columns:repeat(2,minmax(0,1fr))} .shr{position:static;display:block;width:100%;margin-bottom:10px} }
+@media (max-width:760px){ .crg{grid-template-columns:1fr} .cew{grid-template-columns:repeat(2,minmax(0,1fr))} .shr{top:10px;right:10px;padding:6px 10px;font-size:12px} .rg-h .t{padding-right:96px} }
 .bsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .bsel button{min-width:54px;padding:6px 8px;border-radius:9px;border:1px solid var(--borde);background:#fff;color:var(--txt);display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .bsel button b{font-size:15px}.bsel button small{font-size:11px;font-weight:700}
@@ -369,7 +369,7 @@ body.cel .enc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 body.cel label.f{min-width:0}
 body.cel label.f input{width:100%;min-width:0}
 body.cel .card{min-width:0;overflow:hidden}
-body.cel .enc label.f:nth-child(1), body.cel .enc label.f:nth-child(2){display:none}
+body.cel #encCard .enc label.f:nth-child(1), body.cel #encCard .enc label.f:nth-child(2){display:none}
 body.cel .btns{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 body.cel .btns button{flex:0 0 auto}
 body.cel .kpis{display:none}
@@ -427,25 +427,87 @@ body.cel .bk .cab{flex-direction:column;align-items:flex-start;gap:6px}
 body.cel[data-p="2"] .barra{padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
 body.cel .barra span{font-size:10px}
 body.cel .barra b{font-size:15px}
+header{display:block;padding:10px 16px 12px}
+header .hd1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:16px;font-weight:700;letter-spacing:.1px}
+header .hd2{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hfin{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:10px;padding:3px 4px 3px 10px;min-width:0}
+.hfin span{font-size:11px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.4px}
+.hfin select{font:inherit;font-size:15px;font-weight:700;color:var(--verde);background:#fff;border:0;border-radius:7px;padding:5px 8px;min-width:120px;max-width:58vw}
+.hcfg{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;width:36px;height:34px;padding:0;font-size:17px;line-height:1}
+header .sub{font-size:12px;opacity:.9;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header .est{background:rgba(255,255,255,.15);padding:2px 8px;border-radius:10px;font-size:11px}
+.hav{margin:6px 0 0;font-size:12px;background:#fff4d6;color:#7a5600;border-radius:8px;padding:6px 10px}
+.hav:empty{display:none}
+button.sync{font-size:12px;padding:5px 11px}
+.bsep{flex-basis:100%;height:0}
+.btns button.sec{background:transparent;border-color:transparent;color:var(--sub);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+body:not(.cel) .bnav.solo-cel{display:none}
+body:not(.cel) #regTop{display:grid;grid-template-columns:minmax(320px,380px) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}
+body:not(.cel) #regTop>.card{margin:0;max-width:none}
+body:not(.cel) #regTop .enc{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.cel header .sub{flex-basis:100%}
+body.cel .hfin{flex:1}
+body.cel .hfin select{flex:1;max-width:none}
+body.cel .drap{display:grid;grid-template-columns:1fr 1fr}
+body.cel .dtbar{flex-direction:column;align-items:stretch}
+body.cel .dtbar #dXls{width:100%}
+header .h1c{display:none}
+body.cel header .h1l{display:none}body.cel header .h1c{display:inline}
+button.sync{max-width:62vw;text-align:right;line-height:1.25}button.sync.ok{white-space:nowrap}
+.enc .ocu{display:none}
+.btns button.sec{padding-left:6px;padding-right:6px}
+body.cel header{padding:8px 12px 10px}
+body.cel header .hd2{margin-top:6px;row-gap:6px}
+.rg-sec>header{flex-wrap:wrap}
+#p3Res .rg-sec>header{display:flex;padding:0;margin-bottom:10px}
+.avm{background:var(--amb2);border:1px solid #efd39b;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.avm b{color:var(--amb)}
+.met{display:flex;gap:4px;background:var(--gris);border-radius:9px;padding:3px}
+.met button{border:0;background:transparent;color:var(--sub);padding:8px 12px;font-size:13px;border-radius:7px}
+.met button.sel{background:#fff;color:var(--verde);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:6px 24px}
+.mr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px;align-items:start}
+.mb{border:0;background:transparent;padding:0;height:42px;font-size:14px;font-weight:700;color:var(--txt);text-align:left}
+.mv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.mc{border:1px solid transparent;border-radius:7px;padding:3px 0;min-height:42px;font-size:15px;font-weight:700;line-height:1.15;text-align:center}
+.mc small{display:block;font-size:11px;font-weight:500}
+.bajo2{background:#e0a030;color:#3d2700}.mc.bajo,.pp.bajo{background:#fdeac4;color:#7a4c00}.mc.ok,.pp.ok{background:#d3efdd;color:#12592f}.mc.alto,.pp.alto{background:#f9d3cf;color:#95261a}.alto2{background:#c0392b;color:#fff}
+.mc.nt,.pp.nt{background:var(--gris);color:var(--txt)}.mc.nd{background:#fff;border:1px dashed #b4bdb7;color:var(--sub)}.pp.nd{color:var(--sub);font-weight:500}
+.mk{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.mk .mc{min-height:0;font-size:11px;font-weight:600;padding:3px 8px}
+.bqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.bq{padding:8px 4px;min-height:58px;border-width:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.bq.fin{grid-column:1/-1;flex-direction:row;gap:10px;min-height:46px}
+.bq small{font-size:12px}.bq b{font-size:19px}.bq.fin small{font-size:14px;font-weight:700}.bq i{font-style:normal;font-size:15px}
+.bq.sel{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde)}
+#tbCuerpo{margin-top:14px;padding-top:10px;border-top:1px solid #eef1ef}#tbCuerpo .bres{flex-wrap:wrap}#tbCuerpo .bres .bn{flex:1 1 auto;color:var(--verde)}#tbCuerpo .bres{display:flex;gap:16px;align-items:center;justify-content:flex-start;background:none;padding:4px 0;font-size:13px}#tbCuerpo .bres b{font-size:16px}#tbCuerpo .vgr{margin-top:10px}
+
+.alc>summary.g{background:var(--gris);color:var(--txt)}
+.ar3{grid-template-columns:minmax(0,1fr) auto 12px!important}.ar3 small{color:var(--sub);font-weight:400}
+.dt table{min-width:0;font-size:13px}.dt th{font-size:11px;line-height:1.2;z-index:2}.dt td{padding:7px 6px}
+.dt .v1{font-weight:700;text-align:left;position:sticky;left:0;background:#fff;z-index:1}.dt thead th:first-child{left:0;z-index:3;text-align:left}
+.pp{display:inline-block;min-width:44px;padding:2px 5px;border-radius:6px;font-weight:700}.sd{color:#9aa49e}
+.dt tr.gb th{position:sticky;left:0;top:auto;text-align:left;font-size:13px;background:#f1f6f3;color:var(--verde);padding:8px 6px;z-index:1}.dt tr.gb td{background:#f1f6f3}.dt tr.gb small{font-weight:500;color:var(--sub)}
+.dflt label,.dflt input,.dflt select{min-width:0;max-width:100%}.dflt input{-webkit-appearance:none;appearance:none}
+@media (max-width:760px){#tbCuerpo .bres{gap:4px 14px}#tbCuerpo .bres .bn{flex-basis:100%}#tbCuerpo .bres .peq{margin-left:auto}.met{width:100%}.met button{flex:1}#pDatos .dt th,#pDatos .dt td{padding-left:4px;padding-right:4px}#pDatos .dflt input,#pDatos .dflt select{font-size:14px;padding:8px 6px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>REGISTRO DE RIEGO · HIDROPONÍA</h1>
-    <div class="sub" id="hdrSub">Finca – Cultivo</div>
+  <div class="hd1"><h1><span class="h1l">Registro de riego · </span><span class="h1c">Riego · </span>Hidroponía</h1><button class="sync" id="syncEstado" type="button">…</button></div>
+  <div class="hd2">
+    <label class="hfin"><span>Finca</span><select id="selFinca" aria-label="Finca"></select></label>
+    <button type="button" class="hcfg" id="bCfgUrl" aria-label="Configurar válvulas" title="Configurar válvulas">⚙</button>
+    <div class="sub"><span id="hdrSub"></span><span class="est" id="estado">Sin cambios</span></div>
   </div>
-  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="estado" id="estado">Sin cambios</div><button class="sync" id="syncEstado" type="button">…</button></div>
+  <p class="hav" id="fselAviso"></p>
 </header>
 <div id="toast"></div>
 <nav id="tabs" class="no-print"><button data-tab="reg" class="sel">Registro</button><button data-tab="res">Resumen<span class="lg"> gerencial</span></button><button data-tab="dat">Datos</button></nav>
 
 <main>
+  <section id="regTop">
   <!-- CALENDARIO -->
   <section class="card no-print" id="calCard">
-    <div class="fsel"><label for="selFinca">Finca</label><select id="selFinca"></select><button type="button" class="peq" id="bCfgUrl">Configurar</button></div>
-    <p class="nota" id="fselAviso" style="margin:-4px 0 8px"></p>
     <div class="calh"><button type="button" id="calPrev" aria-label="Mes anterior">‹</button><b id="calMes"></b><button type="button" id="calNext" aria-label="Mes siguiente">›</button></div>
     <div class="calw"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
     <div class="calg" id="calGrid"></div>
@@ -456,8 +518,8 @@ body.cel .barra b{font-size:15px}
   <section class="card" id="encCard">
     <h2 class="solo-cel">Día de riego</h2>
     <div class="enc">
-      <label class="f">Finca <input id="finca" readonly></label>
-      <label class="f">Cultivo <input id="cultivo" readonly></label>
+      <label class="f ocu">Finca <input id="finca" readonly></label>
+      <label class="f ocu">Cultivo <input id="cultivo" readonly></label>
       <label class="f">Día del riego <input type="date" id="fecha"></label>
       <label class="f">Hora inicio riego <input type="time" id="horaIni"></label>
       <label class="f">Hora final riego <input type="time" id="horaFin"></label>
@@ -468,17 +530,19 @@ body.cel .barra b{font-size:15px}
     <label class="f" style="margin-top:10px">Observaciones <textarea id="obs" rows="2" placeholder="Novedades del riego, daños, ajustes de programa…"></textarea></label>
     <div class="btns no-print">
       <button class="pri" id="bGuardar">Guardar</button>
-      <button id="bSync">Sincronizar con Sheets</button>
       <button id="bXlsDia">Excel del día</button>
       <button id="bXlsHist">Excel histórico</button>
       <button id="bImprimir">Imprimir / PDF</button>
-      <button id="bVista">Vista tabla</button>
       <button id="bConfig">Configurar válvulas</button>
-      <button id="bBackup">Respaldo (.json)</button>
-      <button id="bImport">Importar respaldo</button>
+      <span class="bsep"></span>
+      <button class="sec" id="bVista">Vista tabla</button>
+      <button class="sec" id="bBackup">Respaldo (.json)</button>
+      <button class="sec" id="bImport">Importar respaldo</button>
+      <button class="sec" id="bSync" style="display:none">Sincronizar con Sheets</button>
       <input type="file" id="fImport" accept=".json" style="display:none">
     </div>
     <div class="bnav solo-cel"><button class="pri" id="bP1Next">Registrar válvulas →</button></div>
+  </section>
   </section>
 
   <!-- INDICADORES -->
@@ -602,12 +666,12 @@ body.cel .barra b{font-size:15px}
     <div class="enc">
       <label class="f">Finca <input id="cFinca" readonly title="El nombre de la finca se cambia en la hoja de Google"></label>
       <label class="f">Cultivo <input id="cCultivo"></label>
-      <label class="f" style="grid-column:1/-1">URL de Google Sheets (Apps Script) <input id="cUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
-      <label class="f">% Drenaje mín. <input id="cDrMin" type="number"></label>
-      <label class="f">% Drenaje máx. <input id="cDrMax" type="number"></label>
-      <label class="f">% Ejecución mín. <input id="cEjMin" type="number"></label>
-      <label class="f">% Ejecución máx. <input id="cEjMax" type="number"></label>
+      <label class="f">% Drenaje mín. <input id="cDrMin" readonly title="Se cambia en la hoja Parametros de Google Sheets"></label>
+      <label class="f">% Drenaje máx. <input id="cDrMax" readonly title="Se cambia en la hoja Parametros de Google Sheets"></label>
+      <label class="f">% Ejecución mín. <input id="cEjMin" readonly title="Se cambia en la hoja Parametros de Google Sheets"></label>
+      <label class="f">% Ejecución máx. <input id="cEjMax" readonly title="Se cambia en la hoja Parametros de Google Sheets"></label>
     </div>
+    <p class="nota" style="display:block">Las metas se cambian en la hoja <b>Parametros</b> de Google Sheets.</p>
     <h2 style="margin-top:14px">Válvulas (en el orden del recorrido)</h2>
     <table class="cfg">
       <thead><tr><th>Bloque</th><th>Válvula</th><th>No. goteros/cama</th><th></th><th></th></tr></thead>
@@ -631,13 +695,20 @@ const KEYB = 'mirfe_riego_v2';
 const lsGet=k=>{ try{ return localStorage.getItem(KEYB+k); }catch(e){ return null; } }, lsSet=(k,v)=>{ try{ localStorage.setItem(KEYB+k,v); }catch(e){} };
 const FINCA = lsGet('_finca') || '';
 const KEY = KEYB+'::'+FINCA;
-/* URL del receptor en Google Sheets (Apps Script desplegado como aplicación web). Pegarla aquí o en Configuración. */
+/* URL del receptor en Google Sheets (Apps Script desplegado como aplicación web). Se cambia solo aquí. */
 const URL_SHEETS_DEFECTO = 'https://script.google.com/macros/s/AKfycbz7JUxrcjhnkPVYuREXf167w6ADP382uJoEZ9N3D40-euiIlNN402XW9YH6JH4rCNsY/exec';
 
 /* La app no trae datos de ninguna finca: válvulas, goteros, programado y registros llegan desde Google Sheets. */
 function seedConfig(){
-  return { finca:FINCA, cultivo:'', rangoDren:[35,45], rangoEjec:[90,110], seq:0, urlSheets:'', actualizado:'', valvulas:[] };
+  return { finca:FINCA, cultivo:'', rangoDren:null, rangoEjec:null, seq:0, urlSheets:'', actualizado:'', valvulas:[] };
 }
+
+/* Metas de drenaje y ejecución: vienen SIEMPRE de la hoja Parametros de Google Sheets. Aquí no hay ningún valor por defecto. */
+const SIN_META=[-Infinity,Infinity];
+const leerMeta=r=>(Array.isArray(r) && num(r[0])!==null && num(r[1])!==null) ? [num(r[0]),num(r[1])] : SIN_META;
+const metaD=()=>leerMeta(DB.config.rangoDren), metaE=()=>leerMeta(DB.config.rangoEjec);
+const hayMeta=r=>isFinite(r[0]) && isFinite(r[1]);
+const txtMeta=r=>hayMeta(r) ? r[0]+'–'+r[1]+'%' : 'sin definir';
 
 /* ---------- Estado ---------- */
 let DB = cargar();
@@ -687,7 +758,9 @@ function calcFila(f){
   const pEjec = (piloto && prog) ? piloto/prog*100 : null;
   return {piloto,pDren,pEjec};
 }
-function claseRango(v,r){ if(v===null) return ''; return v<r[0]?'bajo':(v>r[1]?'alto':'ok'); }
+function claseRango(v,r){ if(v===null||v===undefined||!hayMeta(r)) return ''; return v<r[0]?'bajo':(v>r[1]?'alto':'ok'); }
+// Igual que claseRango, pero marca aparte lo que se aleja de la meta más que el ancho de la propia meta
+function claseLejos(v,r){ const c=claseRango(v,r), w=r[1]-r[0]; return c==='bajo'&&v<r[0]-w ? 'bajo2' : c==='alto'&&v>r[1]+w ? 'alto2' : c; }
 function progAuto(f){ const a=num(f.pulso), b=num(f.pulsos); return (a!==null&&b!==null)? a*b : null; }
 
 /* ---------- Crear / cargar registro de un día ---------- */
@@ -736,7 +809,7 @@ function abrirFecha(fecha){
 /* ---------- Pintar ---------- */
 function pintarEncabezado(){
   $('finca').value = DB.config.finca; $('cultivo').value = DB.config.cultivo;
-  $('hdrSub').textContent = (FINCA?'Finca '+FINCA:'Sin finca elegida')+(DB.config.cultivo?' · '+DB.config.cultivo:'')+' · '+fechaLarga(fechaActual);
+  $('hdrSub').textContent = (DB.config.cultivo?DB.config.cultivo+' · ':'')+(document.body.classList.contains('cel') ? new Date(fechaActual+'T12:00').toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short',year:'numeric'}) : fechaLarga(fechaActual));
   ['horaIni','horaFin','diligencio','responsable','obs'].forEach(k=>$(k).value = rec[k]||'');
   pintarDuracion();
 }
@@ -803,8 +876,8 @@ function estadoBloque(bl, r){
   bl.ids.forEach(id=>{
     const f=r.filas[id]; if(!f) return; const c=calcFila(f);
     if(num(f.colector)!==null && num(f.drenado)!==null) llenas++;
-    if(c.pDren!==null && claseRango(c.pDren,DB.config.rangoDren)!=='ok') alerta=true;
-    if(c.pEjec!==null && claseRango(c.pEjec,DB.config.rangoEjec)!=='ok') alerta=true;
+    if(c.pDren!==null && claseRango(c.pDren,metaD())!=='ok') alerta=true;
+    if(c.pEjec!==null && claseRango(c.pEjec,metaE())!=='ok') alerta=true;
     if(c.piloto!==null && sinCero(f.drenado)!==null){ sD+=num(f.drenado); sPD+=c.piloto; }
     if(c.piloto!==null && num(f.prog)){ sP+=c.piloto; sPr+=num(f.prog); }
   });
@@ -852,8 +925,8 @@ function pintarTarjetas(){
 function actualizarBloque(){
   if(!$('bkD')) return;
   const bl=bloques()[bloqueIdx], e=estadoBloque(bl);
-  $('bkD').textContent='Dren '+(e.pDren===null?'–':fmt(e.pDren,0)+'%'); $('bkD').className='chip '+claseRango(e.pDren,DB.config.rangoDren);
-  $('bkE').textContent='Ejec '+(e.pEjec===null?'–':fmt(e.pEjec,0)+'%'); $('bkE').className='chip '+claseRango(e.pEjec,DB.config.rangoEjec);
+  $('bkD').textContent='Dren '+(e.pDren===null?'–':fmt(e.pDren,0)+'%'); $('bkD').className='chip '+claseRango(e.pDren,metaD());
+  $('bkE').textContent='Ejec '+(e.pEjec===null?'–':fmt(e.pEjec,0)+'%'); $('bkE').className='chip '+claseRango(e.pEjec,metaE());
   $('bkPrg').textContent='Programa: '+resumenPrograma(bl);
   const btn=document.querySelector('#bbar [data-bi="'+bloqueIdx+'"]'); if(btn) btn.className=(e.st+' cur').trim();
 }
@@ -915,7 +988,7 @@ const etqSem=f=>'S'+semanaISO(f);
 const RANGO_PH=[5.0,7.0], DCE=[0.5,1.0];
 // Válvulas crónicas: fuera de meta en 3 o más de sus últimos 5 registros
 function cronicas(){
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec, fs=fechasTodas().filter(f=>f<=fechaActual), out=[];
+  const rD=metaD(), rE=metaE(), fs=fechasTodas().filter(f=>f<=fechaActual), out=[];
   DB.config.valvulas.forEach(v=>{
     const regs=fs.map(f=>({f, x:regDe(f).filas[v.id]})).filter(o=>o.x && num(o.x.colector)!==null).slice(-5);
     if(regs.length<3) return;
@@ -932,7 +1005,7 @@ function cronicas(){
 }
 // Evento de finca: más de la mitad de las válvulas medidas desviadas en la misma dirección
 function eventoFinca(r){
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec; let n=0,eA=0,eB=0,nd=0,dA=0,dB=0;
+  const rD=metaD(), rE=metaE(); let n=0,eA=0,eB=0,nd=0,dA=0,dB=0;
   Object.values(r.filas).forEach(f=>{ const c=calcFila(f); if(c.pEjec!==null){ n++; if(c.pEjec>rE[1]) eA++; if(c.pEjec<rE[0]) eB++; } if(c.pDren!==null){ nd++; if(c.pDren>rD[1]) dA++; if(c.pDren<rD[0]) dB++; } });
   const ev=[];
   if(n>=6 && eA/n>0.5) ev.push(eA+' de '+n+' válvulas con ejecución sobre '+rE[1]+'%: posible exceso general de riego (presión, bomba, tiempo de riego o calibración del colector).');
@@ -977,6 +1050,15 @@ function datosEnCero(r){
     if(campos.length) out.push({id:v.id, campos:campos.map(c=>c[1]), r:Math.max(...campos.map(([k])=>rachaCero(v.id,k)))}); });
   return out.sort((a,b)=>b.r-a.r);
 }
+// Válvulas sin lectura útil: colector o drenaje en 0 o sin digitar; en los demás campos solo cuenta el 0
+function faltantes(r){
+  const fs=fechasTodas().filter(f=>f<=fechaActual).reverse(), vacio=x=>num(x)===null;
+  if(!DB.config.valvulas.some(v=>r.filas[v.id]&&num(r.filas[v.id].colector)!==null)) return [];
+  const falta=(x,k)=>{ if(!x) return ''; if(num(x[k])===0) return 'en 0';
+    if(k==='colector'&&vacio(x.colector)) return 'sin digitar'; if(k==='drenado'&&vacio(x.drenado)&&sinCero(x.colector)!==null) return 'sin digitar'; return ''; };
+  return CAMPOS_CERO.map(([k,nom])=>({k,nom,vs:DB.config.valvulas.map(v=>{ const t=falta(r.filas[v.id],k); if(!t) return null;
+    let n=0; for(const f of fs){ if(falta(regDe(f).filas[v.id],k)) n++; else break; } return {id:v.id,t,r:n}; }).filter(Boolean).sort((a,b)=>b.r-a.r)})).filter(g=>g.vs.length);
+}
 const grpAbierto={};
 function grupoAlc(key, cls, titulo, n, cuerpo, abiertoDef){
   const ab = key in grpAbierto ? grpAbierto[key] : abiertoDef;
@@ -999,6 +1081,8 @@ function tendencia(serie, centro){
   if(hoy===null || hoy===undefined || !prev.length) return {f:'·', c:'n', d:null};
   const m=prev.reduce((a,b)=>a+b,0)/prev.length, d=hoy-m;
   if(Math.abs(d)<3) return {f:'→', c:'n', d};
+  if(!isFinite(centro)) return {f:d>0?'↑':'↓', c:'n', d};
+  if((hoy-centro)*(m-centro)<0) return {f:d>0?'↑':'↓', c:'n', d};   // pasó de un lado al otro de la meta: ni mejora ni empeora
   return {f: d>0?'↑':'↓', c: Math.abs(hoy-centro)>Math.abs(m-centro)?'m':'b', d};
 }
 const flecha=t=>'<span class="fl '+t.c+'" title="'+(t.d===null?'Sin días anteriores':(t.d>0?'+':'')+fmt(t.d,1)+' puntos frente a los 3 registros anteriores')+'">'+t.f+'</span>';
@@ -1016,7 +1100,7 @@ const nombreV=id=>{ const v=DB.config.valvulas.find(x=>x.id===id)||{}; return 'B
 
 function pintarPant3(){
   if(!rec) return;
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec, cD=(rD[0]+rD[1])/2, cE=(rE[0]+rE[1])/2;
+  const rD=metaD(), rE=metaE(), cD=(rD[0]+rD[1])/2, cE=(rE[0]+rE[1])/2;
   const H=historia(NDIAS), s=resumen(rec), bls=bloques(), todos=DB.config.valvulas.map(v=>v.id);
   const tD=tendencia(H.map(r=>agg(r,todos).dren),cD), tE=tendencia(H.map(r=>agg(r,todos).ejec),cE);
   const bajos=[], altos=[], ejec=[];
@@ -1026,74 +1110,85 @@ function pintarPant3(){
     if(c.pDren!==null && c.pDren>rD[1]) altos.push({id,v:c.pDren,t:tendencia(sd,cD),r:racha(id,k=>k.pDren!==null&&k.pDren>rD[1])});
     if(c.pEjec!==null && (c.pEjec<rE[0]||c.pEjec>rE[1])){ const alta=c.pEjec>rE[1]; ejec.push({id,v:c.pEjec,t:tendencia(se,cE),r:racha(id,k=>k.pEjec!==null&&(alta?k.pEjec>rE[1]:k.pEjec<rE[0]))}); } });
   bajos.sort((a,b)=>a.v-b.v); altos.sort((a,b)=>b.v-a.v); ejec.sort((a,b)=>Math.abs(b.v-cE)-Math.abs(a.v-cE));
-  const ev=eventoFinca(rec), cro=cronicas(), ce=ceSemana(), ceros=datosEnCero(rec);
+  const ev=eventoFinca(rec), cro=cronicas(), ce=ceSemana(), ceros=datosEnCero(rec), falt=faltantes(rec), nFalta=new Set(falt.flatMap(g=>g.vs.map(v=>v.id))).size;
   RES={s, tD, tE, bajos, altos, ejec, ev, cro, ce, ceros};
   const filas=(arr,rg,vac)=>arr.length? arr.map(a=>'<button class="ar" data-det="'+a.id+'"><span>'+esc(nombreV(a.id))+'</span>'+etqRacha(a.r)+'<b style="color:'+colorR(a.v,rg)+'">'+pct(a.v)+'</b>'+flecha(a.t)+'<i>›</i></button>').join('') : '<div class="vacio">'+vac+'</div>';
   const ft=fechaLarga(fechaActual);
   const fs=fechasTodas(), ix=fs.indexOf(fechaActual);
   let h='<div class="rg">';
   h+='<div class="fdia"><button id="fdPrev" '+(ix<=0?'disabled':'')+' aria-label="Día anterior">‹</button><div style="flex:1"><input type="date" id="fdFecha" value="'+fechaActual+'"><small>'+(ix>0?'Anterior con datos: '+fs[ix-1].slice(8)+'/'+fs[ix-1].slice(5,7):'Primer registro')+(ix<fs.length-1?' · Siguiente: '+fs[ix+1].slice(8)+'/'+fs[ix+1].slice(5,7):'')+'</small></div><button id="fdNext" '+(ix>=fs.length-1?'disabled':'')+' aria-label="Día siguiente">›</button></div>';
-  h+='<div class="rg-h"><button class="shr" id="bCompartir">Compartir resumen</button><div class="t">Resumen gerencial · Finca '+esc(DB.config.finca)+' · '+esc(DB.config.cultivo)+'</div><div class="d">'+esc(ft.charAt(0).toUpperCase()+ft.slice(1))+'</div>'+
-     '<div class="rg-k"><div><span>Drenaje</span><b>'+pct(s.pDren)+' '+tD.f+'</b><small>Meta '+rD[0]+'–'+rD[1]+'%</small></div>'+
-     '<div><span>Ejecución riego</span><b>'+pct(s.pEjec)+' '+tE.f+'</b><small>Meta '+rE[0]+'–'+rE[1]+'%</small></div>'+
+  h+='<div class="rg-h"><button class="shr" id="bCompartir">Compartir ⤴</button><div class="t">Resumen gerencial · Finca '+esc(DB.config.finca)+' · '+esc(DB.config.cultivo)+'</div><div class="d">'+esc(ft.charAt(0).toUpperCase()+ft.slice(1))+'</div>'+
+     '<div class="rg-k"><div><span>Drenaje</span><b>'+pct(s.pDren)+' '+tD.f+'</b><small>Meta '+txtMeta(rD)+'</small></div>'+
+     '<div><span>Ejecución riego</span><b>'+pct(s.pEjec)+' '+tE.f+'</b><small>Meta '+txtMeta(rE)+'</small></div>'+
      '<div><span>Válvulas</span><b>'+s.nReg+'/'+s.nV+'</b><small>registradas</small></div></div>'+
-     '<div class="rg-c"'+(ceros.length?' style="grid-template-columns:repeat(4,minmax(0,1fr))"':'')+'><button data-ir="secAl"><b style="color:var(--rojo)">'+ejec.length+'</b><span>Alertas ejecución</span></button><button data-ir="secAl"><b style="color:var(--amb)">'+bajos.length+'</b><span>Drenaje &lt; '+rD[0]+'%</span></button><button data-ir="secAl"><b style="color:var(--rojo)">'+altos.length+'</b><span>Drenaje &gt; '+rD[1]+'%</span></button>'+(ceros.length?'<button data-ir="secCero"><b style="color:var(--amb)">'+ceros.length+'</b><span>Datos en 0</span></button>':'')+'</div></div>';
-  if(ceros.length){
-    const gr=CAMPOS_CERO.map(([k,nom])=>{
-      const vs=DB.config.valvulas.filter(v=>rec.filas[v.id] && num(rec.filas[v.id][k])===0).map(v=>({id:v.id, r:rachaCero(v.id,k)})).sort((x,y)=>y.r-x.r);
-      return vs.length ? grupoAlc('cero_'+k,'a','Válvulas sin dato de '+({drenado:'drenaje'}[k]||(k.startsWith('ce')||k.startsWith('ph')?nom:nom.toLowerCase())), vs.length,
-        vs.map(c=>'<button class="ar" data-det="'+c.id+'" style="grid-template-columns:minmax(0,1fr) auto 12px"><span>'+esc(nombreV(c.id))+'</span>'+etqRacha(c.r)+'<i>›</i></button>').join(''), false) : '';
-    }).join('');
-    h+='<section class="rg-sec" id="secCero"><header><h3>Datos en 0</h3><span class="s">No entran a los promedios · días seguidos en 0 · toca un grupo para abrirlo o cerrarlo</span></header><div class="rg-cero">'+gr+'</div></section>';
-  }
-  h+='<section class="rg-sec" id="secAl"><header><h3>Alertas del día</h3><span class="s">Días seguidos con la alerta · toca una válvula para su detalle</span></header><div class="rg-al">'+
-     grupoAlc('al_ejec','r','Ejecución fuera de '+rE[0]+'–'+rE[1]+'%',ejec.length,filas(ejec,rE,'Todas en rango'),!document.body.classList.contains('cel'))+
-     grupoAlc('al_bajo','a','Drenaje bajo &lt; '+rD[0]+'%',bajos.length,filas(bajos,rD,'Ninguna por debajo'),!document.body.classList.contains('cel'))+
-     grupoAlc('al_alto','r','Drenaje alto &gt; '+rD[1]+'%',altos.length,filas(altos,rD,'Ninguna por encima'),!document.body.classList.contains('cel'))+'</div></section>';
-  h+=ev.map(t=>'<div class="evf"><b>Posible evento general de riego</b><span>'+esc(t)+'</span><small>Revisar el sistema antes de ajustar válvula por válvula.</small></div>').join('');
+     '<div class="rg-c" style="grid-template-columns:repeat('+(nFalta?4:3)+',minmax(0,1fr))"><button data-ir="secAl"><b style="color:var(--rojo)">'+ejec.length+'</b><span>Ejecución fuera</span></button><button data-ir="secAl"><b style="color:var(--amb)">'+bajos.length+'</b><span>Drenaje bajo</span></button><button data-ir="secAl"><b style="color:var(--rojo)">'+altos.length+'</b><span>Drenaje alto</span></button>'+(nFalta?'<button data-ir="secCero"><b style="color:var(--sub)">'+nFalta+'</b><span>Sin dato</span></button>':'')+'</div></div>';
+  if(!hayMeta(rD)||!hayMeta(rE)) h+='<div class="avm"><b>Falta la meta de esta finca</b><span>Llena drenaje_min, drenaje_max, ejecucion_min y ejecucion_max en la hoja Parametros de Google Sheets. Sin eso no hay colores ni alertas.</span></div>';
+  if(ev.length) h+='<div class="evf"><b>Posible evento general de riego</b>'+ev.map(t=>'<span>'+esc(t)+'</span>').join('')+'<small>Revisar el sistema antes de ajustar válvula por válvula.</small></div>';
+  h+='<section class="rg-sec" id="secMapa"><header><h3>Mapa de la finca</h3><div class="met" role="group" aria-label="Dato que se muestra"><button data-met="dren">% Drenaje</button><button data-met="ejec">% Ejecución</button></div></header><div id="mapaC"></div></section>';
+  h+='<section class="rg-sec" id="secTb"><header><h3 id="tbTit"></h3><div class="met" role="group" aria-label="Dato que se muestra"><button data-met="dren">% Drenaje</button><button data-met="ejec">% Ejecución</button></div></header><p class="s" style="margin:0 0 8px">Toca un bloque para ver su gráfica</p><div id="tbSel" class="bqs"></div><div id="tbCuerpo"></div></section>';
+  if(falt.length) h+='<section class="rg-sec" id="secCero"><header><h3>Válvulas sin dato</h3><span class="s">No entran a los promedios</span></header><div class="rg-cero">'+falt.map(g=>
+      grupoAlc('cero_'+g.k,'g','Sin dato de '+(g.k.startsWith('ce')||g.k.startsWith('ph')?g.nom:g.nom.toLowerCase()), g.vs.length,
+        g.vs.map(c=>'<button class="ar ar3" data-det="'+c.id+'"><span>'+esc(nombreV(c.id))+' <small>'+c.t+'</small></span>'+etqRacha(c.r)+'<i>›</i></button>').join(''), false)).join('')+'</div></section>';
+  h+='<section class="rg-sec" id="secAl"><header><h3>Alertas por válvula</h3><span class="s">Días seguidos con la alerta</span></header><div class="rg-al">'+
+     grupoAlc('al_ejec','r','Ejecución fuera de '+txtMeta(rE),ejec.length,filas(ejec,rE,'Todas en rango'),false)+
+     grupoAlc('al_bajo','a','Drenaje bajo'+(hayMeta(rD)?' &lt; '+rD[0]+'%':''),bajos.length,filas(bajos,rD,'Ninguna por debajo'),false)+
+     grupoAlc('al_alto','r','Drenaje alto'+(hayMeta(rD)?' &gt; '+rD[1]+'%':''),altos.length,filas(altos,rD,'Ninguna por encima'),false)+'</div></section>';
   const sa=ce.sems[ce.sems.length-1];
   h+='<details class="rg-sec cep2"><summary><span><b>CE y pH · medición semanal</b><small>Semana '+sa.sem+' · '+(sa.hay?sa.n+'/'+sa.de+' válvulas medidas':'sin registros')+(ce.alertas.length?' · <em>'+ce.alertas.length+' alertas</em>':'')+'</small></span><i>▾</i></summary><div class="cepb">'+
      '<div class="cew">'+ce.sems.map(w=>{ const p=w.de?w.n/w.de*100:0; return '<div class="cs"><span>S'+w.sem+'</span><div class="cb"><i style="width:'+p.toFixed(0)+'%;background:'+(p>=90?'var(--ok)':p>=50?'var(--amb)':'var(--rojo)')+'"></i></div><b>'+(w.hay?w.n+'/'+w.de:'<small style="color:var(--sub);font-weight:500">sin registros</small>')+'</b></div>'; }).join('')+'</div>'+
      '<p class="s" style="margin:6px 0 8px">Cumplimiento = válvulas con CE o pH medidos en la semana. Meta: todas, una vez por semana.</p>'+
      (ce.alertas.length? ce.alertas.map(a=>'<button class="ar" data-det="'+a.id+'" style="grid-template-columns:minmax(0,1fr) auto 12px"><span>'+esc(nombreV(a.id))+' <small style="color:var(--sub)">'+a.f.slice(8)+'/'+a.f.slice(5,7)+'</small><br><small style="color:var(--'+(a.cls==='alto'?'rojo':'amb')+')">'+esc(a.txt)+'</small></span><span></span><i>›</i></button>').join('') : '<div class="vacio">'+(ce.ultima?'Sin alertas de CE ni pH en la última medición ('+ce.ultima.slice(8)+'/'+ce.ultima.slice(5,7)+')':'Sin mediciones de CE y pH en los últimos 14 días')+'</div>')+'</div></details>';
-  h+='<section class="rg-sec" id="secTb"><header><h3>Tendencia de drenaje y riego</h3><span class="s">Últimos 10 registros · línea = % drenaje (eje izq.) · barras = L cama piloto real (eje der.)</span></header>'+
-     '<div class="bsel" id="tbSel"><button data-tbi="-1" class="fin"><b>Toda la finca</b><small>'+pct(s.pDren)+'</small></button>'+bls.map((bl,i)=>{ const a=agg(rec,bl.ids); return '<button data-tbi="'+i+'" class="'+claseRango(a.dren,rD)+'"><b>B'+esc(bl.b)+'</b><small>'+pct(a.dren)+'</small></button>'; }).join('')+'</div><div id="tbCuerpo"></div></section>';
-  h+='<p class="nota" style="display:block">Flechas: ↑ sube, ↓ baja, → estable (menos de 3 puntos) frente al promedio de los 3 registros anteriores. Roja si se aleja de la meta, verde si se acerca.</p></div>';
+  h+='<p class="nota" style="display:block">Flechas: ↑ sube, ↓ baja, → estable (menos de 3 puntos) frente al promedio de los 3 registros anteriores. Roja si se aleja de la meta, verde si se acerca, gris si se pasó al otro lado.</p></div>';
   $('p3Res').innerHTML=h;
   document.querySelectorAll('#p3Res details.alc').forEach(d=>d.addEventListener('toggle',()=>{ grpAbierto[d.dataset.grp]=d.open; }));
   $('bCompartir').onclick=compartirResumen;
   $('fdFecha').onchange=()=>{ if($('fdFecha').value) abrirFecha($('fdFecha').value); };
   $('fdPrev').onclick=()=>{ if(ix>0) abrirFecha(fs[ix-1]); };
   $('fdNext').onclick=()=>{ if(ix<fs.length-1) abrirFecha(fs[ix+1]); };
-  pintarTendencia();
+  pintarMetrica();
 }
 
-let tbIdx=null, tbF=null, tbUser=false;
-function pintarTendencia(){
-  const bls=bloques(), rD=DB.config.rangoDren, rE=DB.config.rangoEjec, cD=(rD[0]+rD[1])/2;
-  if(tbIdx===null||tbIdx>=bls.length) tbIdx=-1;
-  document.querySelectorAll('#tbSel [data-tbi]').forEach(b=>b.classList.toggle('sel',+b.dataset.tbi===tbIdx));
-  const H=historia(10), fechas=fechasTodas().filter(f=>f<=fechaActual).slice(-10);
-  const finca=tbIdx===-1, todos=DB.config.valvulas.map(v=>v.id);
-  const grupo = finca ? bls.map(bl=>({key:bl.b, ids:bl.ids, tit:'Bloque '+bl.b, sub:bl.ids.length+' válv.', attr:'data-detb="'+esc(bl.b)+'"'}))
-                      : bls[tbIdx].ids.filter(id=>rec.filas[id]).map(id=>({key:id, ids:[id], tit:'Válvula '+rec.filas[id].v, sub:rec.filas[id].g+' got.', attr:'data-det="'+id+'"'}));
-  const ids0 = finca ? todos : bls[tbIdx].ids, a=agg(rec,ids0);
-  let h='<div class="bres"><div><b>'+(finca?'Toda la finca':'Bloque '+esc(bls[tbIdx].b))+'</b><br><span>'+(finca?bls.length+' bloques · '+todos.length+' válvulas':ids0.length+' válvulas')+'</span></div><div style="text-align:right"><span>Drenaje </span><b style="color:'+colorR(a.dren,rD)+'">'+pct(a.dren)+'</b> &nbsp; <span>Ejecución </span><b style="color:'+colorR(a.ejec,rE)+'">'+pct(a.ejec)+'</b>'+(finca?'':' &nbsp; <button class="peq" data-detb="'+esc(bls[tbIdx].b)+'">Ver bloque</button>')+'</div></div>';
-  if(finca) h+='<div class="gc" style="margin-bottom:10px"><h4>Toda la finca</h4><div class="g" id="gFinca"></div></div>';
-  h+='<div class="vgr">';
-  grupo.forEach(gx=>{ const ag=agg(rec,gx.ids), t=tendencia(H.map(r=>agg(r,gx.ids).dren),cD);
-    h+='<div class="vc2" '+gx.attr+'><div class="top"><b>'+esc(gx.tit)+'</b><span>'+esc(gx.sub)+'</span></div><div class="vals"><span>Drenaje <strong style="color:'+colorR(ag.dren,rD)+'">'+pct(ag.dren)+'</strong> '+flecha(t)+'</span><span>Ejecución <strong style="color:'+colorR(ag.ejec,rE)+'">'+pct(ag.ejec)+'</strong></span></div><div class="g" data-gk="'+esc(gx.key)+'"></div></div>'; });
-  $('tbCuerpo').innerHTML=h+'</div><div class="lgd"><span class="l1">% drenaje</span><span class="l2">L cama piloto real</span><span class="l3">Meta de drenaje</span></div>';
-  const doble=(el,ids,hh)=>grafica(el, fechas, [{v:fechas.map(f=>agg(regDe(f),ids).dren),c:'#1f6b45'},{v:fechas.map(f=>agg(regDe(f),ids).piloto),c:'#9ec9e8',ax:2}], {band:rD,u:'%',u2:' L',h:hh,doble:1});
-  if(finca) doble($('gFinca'), todos, 190);
-  grupo.forEach(gx=>{ const el=document.querySelector('#tbCuerpo [data-gk="'+CSS.escape(gx.key)+'"]'); if(el) doble(el, gx.ids, 140); });
+let MET='dren', tbIdx=-1;   // tbIdx: -1 = toda la finca
+function pintarMetrica(){
+  if(!$('mapaC')) return;
+  const D=MET==='dren', r=D?metaD():metaE(), bls=bloques(), H=historia(10), todos=DB.config.valvulas.map(v=>v.id), centro=(r[0]+r[1])/2;
+  document.querySelectorAll('[data-met]').forEach(b=>{ b.classList.toggle('sel',b.dataset.met===MET); b.setAttribute('aria-pressed',b.dataset.met===MET); });
+  const NOM={bajo2:'muy bajo',bajo:'bajo',ok:'en meta',alto:'alto',alto2:'muy alto','':'sin dato'};
+  $('mapaC').innerHTML='<div class="mapa">'+bls.map(bl=>'<div class="mr"><button class="mb" data-detb="'+esc(bl.b)+'">B'+esc(bl.b)+'</button><div class="mv">'+bl.ids.map(id=>{ const x=rec.filas[id]; if(!x) return ''; const c=calcFila(x), v=D?c.pDren:c.pEjec, k=v===null?'nd':claseLejos(v,r)||'nt';
+      return '<button class="mc '+k+'" data-det="'+id+'" aria-label="Válvula '+esc(x.v)+', '+(v===null?'sin dato':fmt(v,0)+' por ciento, '+(NOM[k]||''))+'"><small>V'+esc(x.v)+'</small>'+(v===null?'–':fmt(v,0))+'</button>'; }).join('')+'</div></div>').join('')+'</div>'+
+    (hayMeta(r)?'<div class="mk"><span class="mc bajo2">Muy bajo</span><span class="mc bajo">Bajo</span><span class="mc ok">Meta '+txtMeta(r)+'</span><span class="mc alto">Alto</span><span class="mc alto2">Muy alto</span><span class="mc nd">Sin dato</span></div>':'');
+  // botones por bloque con el color del semáforo; al tocar uno, su historia sale debajo
+  $('tbTit').textContent=D?'Drenaje por bloque':'Ejecución por bloque';
+  $('tbSel').innerHTML=[{i:-1,n:'Toda la finca',ids:todos}].concat(bls.map((bl,i)=>({i,n:'Bloque '+bl.b,ids:bl.ids}))).map(o=>{
+    const g=x=>{ const q=agg(x,o.ids); return D?q.dren:q.ejec; }, v=g(rec), k=v===null?'nd':claseLejos(v,r)||'nt', t=tendencia(H.map(g),centro);
+    return '<button class="bq mc '+k+(o.i===-1?' fin':'')+'" data-tbi="'+o.i+'"><small>'+esc(o.n)+'</small><b>'+(v===null?'–':pct(v))+(v===null||t.d===null?'':' <i title="Frente a los 3 registros anteriores">'+t.f+'</i>')+'</b></button>'; }).join('');
+  pintarTendencia();
 }
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-tbi]'); if(b){ tbIdx=+b.dataset.tbi; tbUser=true; pintarTendencia(); } });
+function pintarTendencia(){
+  const bls=bloques(), rD=metaD(), rE=metaE(), cont=$('tbSel'); if(!cont) return;
+  if(tbIdx>=bls.length) tbIdx=-1;
+  cont.querySelectorAll('[data-tbi]').forEach(b=>{ const s=+b.dataset.tbi===tbIdx; b.classList.toggle('sel',s); b.setAttribute('aria-pressed',s); });
+  const fechas=fechasTodas().filter(f=>f<=fechaActual).slice(-10), finca=tbIdx===-1, ids0=finca?DB.config.valvulas.map(v=>v.id):bls[tbIdx].ids, a=agg(rec,ids0);
+  const grupo=finca?[]:ids0.filter(id=>rec.filas[id]).map(id=>({key:id, tit:'Válvula '+rec.filas[id].v}));
+  const vals=(ids,k)=>fechas.map(f=>agg(regDe(f),ids)[k]);
+  const d=$('tbCuerpo');
+  let h='<div class="bres"><b class="bn">'+(finca?'Toda la finca':'Bloque '+esc(bls[tbIdx].b))+'</b><span>Drenaje <b style="color:'+colorR(a.dren,rD)+'">'+pct(a.dren)+'</b></span><span>Ejecución <b style="color:'+colorR(a.ejec,rE)+'">'+pct(a.ejec)+'</b></span>'+(finca?'':'<button class="peq" data-detb="'+esc(bls[tbIdx].b)+'">Ver detalle</button>')+'</div><div class="g" id="gGrupo"></div>';
+  if(grupo.length>1) h+='<div class="vgr">'+grupo.map(gx=>{ const ag=agg(rec,[gx.key]); return '<div class="vc2" data-det="'+gx.key+'"><div class="top"><b>'+esc(gx.tit)+'</b></div><div class="vals"><span>Drenaje <strong style="color:'+colorR(ag.dren,rD)+'">'+pct(ag.dren)+'</strong></span><span>Ejecución <strong style="color:'+colorR(ag.ejec,rE)+'">'+pct(ag.ejec)+'</strong></span></div><div class="g" data-gk="'+esc(gx.key)+'"></div></div>'; }).join('')+'</div>';
+  d.innerHTML=h+'<div class="lgd"><span class="l1">% drenaje</span><span class="l2">L por cama piloto</span>'+(hayMeta(rD)?'<span class="l3">Meta de drenaje</span>':'')+'</div>';
+  const tope=ks=>Math.max(0,...ks.flatMap(ids=>vals(ids,'dren')).filter(v=>v!==null)), topeL=ks=>Math.max(0,...ks.flatMap(ids=>vals(ids,'piloto')).filter(v=>v!==null));
+  const doble=(el,ids,hh,m1,m2)=>grafica(el, fechas, [{v:vals(ids,'dren'),c:'#1f6b45'},{v:vals(ids,'piloto'),c:'#9ec9e8'}], {band:rD,h:hh,doble:1,max1:m1,max2:m2});
+  doble($('gGrupo'), ids0, 190);
+  const m1=tope(grupo.map(g=>[g.key])), m2=topeL(grupo.map(g=>[g.key]));   // misma escala entre válvulas
+  if(grupo.length>1) grupo.forEach(gx=>{ const el=d.querySelector('[data-gk="'+CSS.escape(gx.key)+'"]'); if(el) doble(el,[gx.key],150,m1,m2); });
+}
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-met]'); if(m){ MET=m.dataset.met; pintarMetrica(); return; }
+  const b=e.target.closest('[data-tbi]'); if(b){ const k=+b.dataset.tbi; tbIdx=k; pintarTendencia(); } });
 
 /* ---------- Compartir resumen como imagen (para WhatsApp) ---------- */
 function compartirResumen(){
   if(!RES) return;
-  const {s,tD,tE,bajos,altos,ejec,ev,cro,ce}=RES, rD=DB.config.rangoDren, rE=DB.config.rangoEjec, bls=bloques();
+  const {s,tD,tE,bajos,altos,ejec,ev,cro,ce}=RES, rD=metaD(), rE=metaE(), bls=bloques();
   const W=1080, P=48, C={v:'#1f6b45',v2:'#e8f3ec',ok:'#1e8449',ok2:'#e9f7ef',am:'#b9770e',am2:'#fef5e4',r:'#c0392b',r2:'#fdecea',t:'#1d2520',s:'#5b6660',g:'#f4f5f4',b:'#cfd6d1'};
   const col=(v,r)=>{ const c=claseRango(v,r); return c==='ok'?C.ok:c==='bajo'?C.am:c==='alto'?C.r:C.s; };
   const fondo=(v,r)=>{ const c=claseRango(v,r); return c==='ok'?C.ok2:c==='bajo'?C.am2:c==='alto'?C.r2:C.g; };
@@ -1111,7 +1206,7 @@ function compartirResumen(){
   T('Resumen de riego · Finca '+DB.config.finca+' · '+DB.config.cultivo,P+32,y+50,26,'rgba(255,255,255,.85)',500);
   const ft=fechaLarga(fechaActual); T(ft.charAt(0).toUpperCase()+ft.slice(1),P+32,y+96,38,'#fff',700);
   const kw=(W-2*P-64-32)/3;
-  [['Drenaje',pct(s.pDren)+' '+tD.f,'Meta '+rD[0]+'–'+rD[1]+'%'],['Ejecución riego',pct(s.pEjec)+' '+tE.f,'Meta '+rE[0]+'–'+rE[1]+'%'],['Válvulas',s.nReg+'/'+s.nV,'registradas']].forEach((k,i)=>{
+  [['Drenaje',pct(s.pDren)+' '+tD.f,'Meta '+txtMeta(rD)],['Ejecución riego',pct(s.pEjec)+' '+tE.f,'Meta '+txtMeta(rE)],['Válvulas',s.nReg+'/'+s.nV,'registradas']].forEach((k,i)=>{
     const px=P+32+i*(kw+16); R(px,y+122,kw,140,16,'rgba(255,255,255,.14)');
     T(k[0],px+20,y+158,24,'rgba(255,255,255,.85)',500); T(k[1],px+20,y+214,52,'#fff',800); T(k[2],px+20,y+246,22,'rgba(255,255,255,.85)',400); });
   y+=310;
@@ -1123,7 +1218,7 @@ function compartirResumen(){
   if(ev.length) y+=20;
   // contadores
   const cw=(W-2*P-32)/3;
-  [[ejec.length,'Alertas ejecución',C.r],[bajos.length,'Drenaje < '+rD[0]+'%',C.am],[altos.length,'Drenaje > '+rD[1]+'%',C.r]].forEach((k,i)=>{
+  [[ejec.length,'Alertas ejecución',C.r],[bajos.length,'Drenaje bajo',C.am],[altos.length,'Drenaje alto',C.r]].forEach((k,i)=>{
     const px=P+i*(cw+16); R(px,y,cw,74,16,'#fff'); x.strokeStyle=C.b; x.lineWidth=2; x.beginPath(); x.roundRect(px,y,cw,74,16); x.stroke();
     T(String(k[0]),px+24,y+50,40,k[2],800); T(k[1],px+80,y+46,23,C.s,500); });
   if(RES.ceros && RES.ceros.length){ T(RES.ceros.length+(RES.ceros.length===1?' válvula':' válvulas')+' con datos en 0 (no entran a los promedios)'+(RES.ceros[0].r>1?' · máx. '+RES.ceros[0].r+' días seguidos':''),P,y+104,22,C.am,700); }
@@ -1164,31 +1259,31 @@ function grafica(el, fechas, series, o){
   GRAFS.push([el,fechas,series,o]); dibujar(el,fechas,series,o);
 }
 function dibujarDoble(el, fechas, series, o){
-  const W=Math.max(240, el.clientWidth||480), H=o.h||160, L=34, R=40, T=22, B=22;
+  const W=Math.max(240, el.clientWidth||480), H=o.h||160, L=34, R=34, T=20, B=34, banda=hayMeta(o.band);
   const s1=series[0], s2=series[1], v1=s1.v.filter(v=>v!==null&&v!==undefined), v2=s2.v.filter(v=>v!==null&&v!==undefined);
   if(!v1.length && !v2.length){ el.innerHTML='<div class="nd">Sin datos</div>'; return; }
   const nice=(lo,hi)=>{ const r=((hi-lo)||4)/4, e=Math.pow(10,Math.floor(Math.log10(r))), st=[1,2,2.5,5,10].map(m=>m*e).find(m=>m>=r); return [Math.floor(lo/st)*st, Math.ceil(hi/st)*st, st]; };
-  const [a1,b1,p1]=nice(Math.min(...v1,o.band[0]), Math.max(...v1,o.band[1]));
-  const [,b2,p2]=nice(0, v2.length?Math.max(...v2)*1.1:10), a2=0;
+  const [,b1,p1]=nice(0, Math.max(10,...v1,o.max1||0,banda?o.band[1]:0)), a1=0;
+  const [,b2,p2]=nice(0, Math.max(10,...v2,o.max2||0)*1.1), a2=0;
   const n=fechas.length, cw=(W-L-R)/Math.max(n,1), x=i=>L+cw*(i+0.5);
   const y1=v=>T+(b1-v)/(b1-a1)*(H-T-B), y2=v=>T+(b2-v)/(b2-a2)*(H-T-B);
   let g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="system-ui,sans-serif">';
-  g+='<rect x="'+L+'" y="'+y1(o.band[1])+'" width="'+(W-L-R)+'" height="'+(y1(o.band[0])-y1(o.band[1]))+'" fill="#e3f4ea"/>';
+  if(banda) g+='<rect x="'+L+'" y="'+y1(o.band[1])+'" width="'+(W-L-R)+'" height="'+(y1(o.band[0])-y1(o.band[1]))+'" fill="#e3f4ea"/>';
   for(let v=a1; v<=b1+1e-9; v+=p1){ const yy=y1(v); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef1ef"/><text x="'+(L-4)+'" y="'+(yy+3)+'" font-size="9" fill="#1f6b45" text-anchor="end">'+fmt(v,0)+'%</text>'; }
   for(let v=a2; v<=b2+1e-9; v+=p2){ g+='<text x="'+(W-R+4)+'" y="'+(y2(v)+3)+'" font-size="9" fill="#3b7fb5">'+fmt(v,0)+'</text>'; }
   s2.v.forEach((v,i)=>{ if(v===null||v===undefined) return; const bw=Math.min(22,cw*0.6); g+='<rect x="'+(x(i)-bw/2)+'" y="'+y2(v)+'" width="'+bw+'" height="'+(y2(0)-y2(v))+'" rx="2" fill="'+s2.c+'"><title>'+fechaLarga(fechas[i])+': '+fmt(v,0)+' L cama piloto</title></rect>';
-    const by=y2(0)-5; g+= bw>=20 ? '<text x="'+x(i)+'" y="'+by+'" font-size="9" font-weight="700" fill="#1e5a85" text-anchor="middle">'+fmt(v,0)+'</text>'
-                                 : '<text transform="translate('+(x(i)+3)+','+by+') rotate(-90)" font-size="9" font-weight="700" fill="#1e5a85">'+fmt(v,0)+' L</text>'; });
+    g+='<text x="'+x(i)+'" y="'+(H-4)+'" font-size="10" font-weight="600" fill="#1e5a85" text-anchor="middle">'+fmt(v,0)+(cw>38?' L':'')+'</text>'; });
   const paso=Math.max(1,Math.ceil(n/Math.floor((W-L-R)/40)));
-  fechas.forEach((f,i)=>{ if(i%paso===0||i===n-1) g+='<text x="'+x(i)+'" y="'+(H-6)+'" font-size="9" fill="#5b6660" text-anchor="middle">'+f.slice(8)+'/'+f.slice(5,7)+'</text>'; });
+  fechas.forEach((f,i)=>{ if(i%paso===0||i===n-1) g+='<text x="'+x(i)+'" y="'+(H-18)+'" font-size="10" fill="#5b6660" text-anchor="middle">'+f.slice(8)+'/'+f.slice(5,7)+'</text>'; });
   let seg=[], path=''; s1.v.forEach((v,i)=>{ if(v===null||v===undefined){ if(seg.length) path+='M'+seg.join('L'); seg=[]; } else seg.push(x(i).toFixed(1)+','+y1(v).toFixed(1)); }); if(seg.length) path+='M'+seg.join('L');
   g+='<path d="'+path+'" fill="none" stroke="'+s1.c+'" stroke-width="2.2"/>';
-  s1.v.forEach((v,i)=>{ if(v===null||v===undefined) return; const k=claseRango(v,o.band), cc=k==='ok'?'#1e8449':k==='bajo'?'#b9770e':'#c0392b'; g+='<circle cx="'+x(i)+'" cy="'+y1(v)+'" r="3.2" fill="'+cc+'" stroke="#fff" stroke-width="1.2"><title>'+fechaLarga(fechas[i])+': '+fmt(v,0)+'% drenaje</title></circle>';
+  s1.v.forEach((v,i)=>{ if(v===null||v===undefined) return; const k=claseRango(v,o.band), cc=k==='ok'?'#1e8449':k==='bajo'?'#b9770e':k==='alto'?'#c0392b':'#5b6660'; g+='<circle cx="'+x(i)+'" cy="'+y1(v)+'" r="3.2" fill="'+cc+'" stroke="#fff" stroke-width="1.2"><title>'+fechaLarga(fechas[i])+': '+fmt(v,0)+'% drenaje</title></circle>';
     g+='<text x="'+x(i)+'" y="'+(y1(v)-7)+'" font-size="10" font-weight="800" fill="'+cc+'" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">'+fmt(v,0)+'</text>'; });
   el.innerHTML=g+'</svg>';
 }
 function dibujar(el, fechas, series, o){
   if(o.doble) return dibujarDoble(el, fechas, series, o);
+  if(o.band && !hayMeta(o.band)) o=Object.assign({},o,{band:null});
   const W=Math.max(260, el.clientWidth||520), H=o.h||180, L=38, R=12, T=10, B=24;
   const vals=series.flatMap(s=>s.v).filter(v=>v!==null&&v!==undefined);
   if(!vals.length){ el.innerHTML='<div class="nd">Sin datos en esta selección</div>'; return; }
@@ -1229,7 +1324,7 @@ function graficasSel(cont, fechas, ids, cfg, semanal){
   cont.innerHTML='';
   let A, labels=null;
   if(semanal){ const w=porSemana(fechas,ids); fechas=w.fechas; A=w.A; labels=w.labels; } else A=fechas.map(f=>agg(regDe(f),ids));
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec;
+  const rD=metaD(), rE=metaE();
   const g=(k)=>A.map(a=>a[k]);
   const G={
     riego:()=>grafica(tarjetaGraf(cont,'Riego cama piloto real vs programado (L)',[{n:'Real cama piloto',c:'#1f6b45'},{n:'Programado',c:'#8a948e',dash:1}]), fechas, [{v:g('piloto'),c:'#1f6b45'},{v:g('prog'),c:'#8a948e',dash:1}], {u:' L',labels}),
@@ -1239,18 +1334,23 @@ function graficasSel(cont, fechas, ids, cfg, semanal){
   };
   cfg.forEach(k=>G[k]());
 }
-function tablaSel(cont, fechas, ids){
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec, v=x=>(x===''||x===null||x===undefined)?'':esc(vstr(x));
-  const varios=fechas.length>1;
-  let h='<table><thead><tr>'+(varios?'<th>Fecha</th>':'')+'<th>Bloque</th><th>Válvula</th><th>Colector cc</th><th>Drenaje L</th><th>% Drenaje</th><th>% Ejecución</th><th>Cama piloto L</th><th>Programado L</th><th>Humedad</th><th>Goteros</th><th>Vol. pulso</th><th>Pulsos</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE dren.</th><th>pH dren.</th><th>Nota</th><th>Semana</th></tr></thead><tbody>';
-  let n=0;
-  fechas.slice().reverse().forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(!x||num(x.colector)===null) return; const c=calcFila(x); n++;
-    h+='<tr>'+(varios?'<td>'+f.slice(8)+'/'+f.slice(5,7)+'/'+f.slice(0,4)+'</td>':'')+'<td>'+esc(x.b)+'</td><td><b>'+esc(x.v)+'</b></td><td'+(num(x.colector)===0?' class="cero"':'')+'>'+v(x.colector)+'</td><td'+(num(x.drenado)===0?' class="cero"':'')+'>'+v(x.drenado)+'</td>'+
-       '<td class="'+claseRango(c.pDren,rD)+'">'+pct(c.pDren)+'</td><td class="'+claseRango(c.pEjec,rE)+'">'+pct(c.pEjec)+'</td><td>'+fmt(c.piloto,1)+'</td><td>'+v(num(x.prog)===null?'':Math.round(num(x.prog)*10)/10)+'</td>'+
-       '<td>'+v(x.hum)+'</td><td>'+v(x.g)+'</td><td>'+v(x.pulso)+'</td><td>'+v(x.pulsos)+'</td><td>'+v(x.ceB)+'</td><td>'+v(x.phB)+'</td><td>'+v(x.ceE)+'</td><td>'+v(x.phE)+'</td><td>'+v(x.ceD)+'</td><td>'+v(x.phD)+'</td>'+
-       '<td style="text-align:left">'+esc(x.nota||'')+'</td><td>'+etqSem(f)+'</td></tr>'; }); });
-  cont.innerHTML = n? h+'</tbody></table>' : '<div class="nd" style="padding:20px">Sin registros en esta selección</div>';
-  return n;
+function tablaSel(cont, fechas, ids, agrupar){
+  const rD=metaD(), rE=metaE(), v=x=>(x===''||x===null||x===undefined)?'':esc(vstr(x)), red=x=>num(x)===null?'':vstr(Math.round(num(x)*10)/10);
+  const reg=[]; fechas.slice().reverse().forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(x&&num(x.colector)!==null) reg.push({f,r,id,x,c:calcFila(x)}); }); });
+  if(!reg.length){ cont.innerHTML='<div class="nd" style="padding:20px">Sin registros en esta selección</div>'; return 0; }
+  const fc=f=>f.slice(8)+'/'+f.slice(5,7)+(agrupar?'/'+f.slice(0,4):''), varios=fechas.length>1;
+  const celda=(k,q)=>{ const n=num(q.x[k]), vac=n===null; return '<td class="'+(n===0?'cero':'')+'">'+(vac?'<span class="sd">–</span>':v(q.x[k]))+'</td>'; };
+  const P=(n,r)=>'<td><span class="pp '+(n===null?'nd':claseLejos(n,r)||'nt')+'">'+pct(n)+'</span></td>';
+  // columnas de apoyo: solo aparecen si tienen algún dato en lo que se está viendo (el Excel siempre sale completo)
+  const ex=[['Cama piloto L',q=>fmt(q.c.piloto,1)],['Program. L',q=>red(q.x.prog)],['Humedad',q=>v(q.x.hum)],['Goteros',q=>v(q.x.g)],['Vol. pulso',q=>v(q.x.pulso)],['Pulsos',q=>v(q.x.pulsos)],['CE balde',q=>v(q.x.ceB)],['pH balde',q=>v(q.x.phB)],['CE emisor',q=>v(q.x.ceE)],['pH emisor',q=>v(q.x.phE)],['CE dren.',q=>v(q.x.ceD)],['pH dren.',q=>v(q.x.phD)],['Nota',q=>esc(q.x.nota||'')]].filter(c=>reg.some(q=>c[1](q)!==''));
+  let h='<table><thead><tr><th>'+(agrupar?'Válv.':varios?'Fecha':'Válvula')+'</th>'+(!agrupar&&varios&&ids.length>1?'<th>Válvula</th>':'')+'<th>Colector<br>cc</th><th>Drenaje<br>L</th><th>%<br>Dren.</th><th>%<br>Ejec.</th>'+ex.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>', ant='';
+  reg.forEach(q=>{
+    const k=q.f+'|'+q.x.b;
+    if(agrupar && k!==ant){ ant=k; const g=agg(q.r, reg.filter(z=>z.f===q.f&&z.x.b===q.x.b).map(z=>z.id));
+      h+='<tr class="gb"><th colspan="3" scope="rowgroup">Bloque '+esc(q.x.b)+(varios?' <small>'+fc(q.f)+'</small>':'')+'</th>'+P(g.dren,rD)+P(g.ejec,rE)+(ex.length?'<td colspan="'+ex.length+'"></td>':'')+'</tr>'; }
+    h+='<tr><td class="v1">'+(agrupar?'V'+esc(q.x.v):varios?fc(q.f):'V'+esc(q.x.v))+'</td>'+(!agrupar&&varios&&ids.length>1?'<td>'+esc('B'+q.x.b+' V'+q.x.v)+'</td>':'')+celda('colector',q)+celda('drenado',q)+P(q.c.pDren,rD)+P(q.c.pEjec,rE)+ex.map(c=>'<td>'+c[1](q)+'</td>').join('')+'</tr>'; });
+  cont.innerHTML=h+'</tbody></table>';
+  return reg.length;
 }
 
 /* ---------- Análisis con filtros ---------- */
@@ -1285,7 +1385,7 @@ function pintarAnalisis(){
 
 /* ---------- Detalle de válvula o bloque ---------- */
 function abrirDetalle(ids, titulo, sub){
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec;
+  const rD=metaD(), rE=metaE();
   const fechas=fechasTodas().filter(f=>f<=fechaActual).slice(-30);
   const a=agg(rec,ids);
   let h='<div class="dh"><div><h2>'+esc(titulo)+'</h2><div class="nota" style="margin:2px 0 0;display:block">'+esc(sub)+'</div></div><button id="detCerrar">Cerrar</button></div>';
@@ -1323,15 +1423,15 @@ function pintarDatos(inicio){
   $('dBloque').innerHTML='<option value="">Todos los bloques</option>'+bloques().map(bl=>'<option'+(bl.b===DT.b?' selected':'')+' value="'+esc(bl.b)+'">Bloque '+esc(bl.b)+'</option>').join('');
   const fechas=fs.filter(f=>f>=DT.desde&&f<=DT.hasta);
   const ids=DB.config.valvulas.filter(v=>!DT.b||v.b===DT.b).map(v=>v.id);
-  const n=tablaSel($('dTabla'), fechas, ids);
+  const n=tablaSel($('dTabla'), fechas, ids, true);
   // resumen de lo que se está viendo
-  let d=0,pd=0,pe=0,pr=0,fuera=0; const rD=DB.config.rangoDren, rE=DB.config.rangoEjec;
+  let d=0,pd=0,pe=0,pr=0,fuera=0; const rD=metaD(), rE=metaE();
   fechas.forEach(f=>{ const r=regDe(f); ids.forEach(id=>{ const x=r.filas[id]; if(!x) return; const c=calcFila(x);
     if(c.piloto!==null&&sinCero(x.drenado)!==null){ d+=num(x.drenado); pd+=c.piloto; } if(c.piloto!==null&&num(x.prog)){ pe+=c.piloto; pr+=num(x.prog); }
     if((c.pDren!==null&&claseRango(c.pDren,rD)!=='ok')||(c.pEjec!==null&&claseRango(c.pEjec,rE)!=='ok')) fuera++; }); });
   const pD=pd?d/pd*100:null, pE=pr?pe/pr*100:null;
   $('dRes').innerHTML='<div><span>Días con datos</span><b>'+fechas.filter(f=>ids.some(id=>{ const x=regDe(f).filas[id]; return x&&num(x.colector)!==null; })).length+'</b></div>'+
-    '<div><span>Filas</span><b>'+n+'</b></div><div><span>% Drenaje</span><b style="color:'+colorR(pD,rD)+'">'+pct(pD)+'</b></div><div><span>% Ejecución</span><b style="color:'+colorR(pE,rE)+'">'+pct(pE)+'</b></div>';
+    '<div><span>Lecturas</span><b>'+n+'</b></div><div><span>% Drenaje</span><b style="color:'+colorR(pD,rD)+'">'+pct(pD)+'</b></div><div><span>% Ejecución</span><b style="color:'+colorR(pE,rE)+'">'+pct(pE)+'</b></div>';
   const rango=DT.desde===DT.hasta? fechaLarga(DT.desde) : DT.desde.slice(8)+'/'+DT.desde.slice(5,7)+' al '+DT.hasta.slice(8)+'/'+DT.hasta.slice(5,7)+'/'+DT.hasta.slice(0,4);
   $('dInfo').textContent=(FINCA?'Finca '+FINCA+' · ':'')+(DT.b?'Bloque '+DT.b+' · ':'')+rango+(fuera?' · '+fuera+' fuera de meta':'');
   $('dXls').disabled=!n;
@@ -1405,7 +1505,7 @@ $('ajSave').onclick=()=>{
 
 function actualizarFila(id){
   const c = calcFila(rec.filas[id]);
-  const cd = claseRango(c.pDren, DB.config.rangoDren), ce = claseRango(c.pEjec, DB.config.rangoEjec);
+  const cd = claseRango(c.pDren, metaD()), ce = claseRango(c.pEjec, metaE());
   const tr = document.querySelector('#cuerpo tr[data-id="'+id+'"]');
   if(tr){
     const o = k => tr.querySelector('[data-o="'+k+'"]');
@@ -1455,8 +1555,8 @@ function resumen(r){
     if(col!==null){ nReg++; if(col!==0){ sCol+=col; nCol++; } }
     if(c.piloto!==null && prog){ sPil+=c.piloto; sProg+=prog; }
     if(c.piloto!==null && dr!==null){ sPilD+=c.piloto; sDren+=dr; }
-    if(c.pDren!==null && claseRango(c.pDren,DB.config.rangoDren)!=='ok') fueraD++;
-    if(c.pEjec!==null && claseRango(c.pEjec,DB.config.rangoEjec)!=='ok') fueraE++;
+    if(c.pDren!==null && claseRango(c.pDren,metaD())!=='ok') fueraD++;
+    if(c.pEjec!==null && claseRango(c.pEjec,metaE())!=='ok') fueraE++;
   });
   return {
     nV, nReg, fueraD, fueraE,
@@ -1483,7 +1583,7 @@ function actualizarTotales(){
 }
 function pintarKPIs(s){
   s = s || resumen(rec);
-  const rD=DB.config.rangoDren, rE=DB.config.rangoEjec;
+  const rD=metaD(), rE=metaE();
   const col = (v,r)=>{const c=claseRango(v,r);return c==='ok'?'var(--ok)':c==='bajo'?'var(--amb)':c==='alto'?'var(--rojo)':'var(--txt)';};
   $('kpis').innerHTML =
     kpi('Válvulas registradas', s.nReg+' / '+s.nV, 'con Vol. colector diligenciado') +
@@ -1527,7 +1627,7 @@ function guardarAhora(){
   if(persistir()){
     programarSync();
     sucio=false;
-    estado('Guardado '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
+    estado('Guardado '+new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}));
     pintarHistorial(); pintarCal();
   }
 }
@@ -1542,7 +1642,7 @@ function pintarSelFinca(){
   const sel=$('selFinca'); if(!sel) return;
   const lista=fincasConocidas(); if(FINCA && !lista.includes(FINCA)) lista.unshift(FINCA);
   sel.innerHTML=(FINCA?'':'<option value="">Elige la finca…</option>')+lista.map(f=>'<option'+(f===FINCA?' selected':'')+'>'+esc(f)+'</option>').join('');
-  $('fselAviso').textContent = !urlSheets() ? 'Falta conectar Google Sheets: toca "Configurar" y pega la URL.' : (!lista.length ? 'Toca el estado de sincronización para traer las fincas de la hoja.' : (!FINCA ? 'Elige la finca para empezar.' : ''));
+  $('fselAviso').textContent = !urlSheets() ? 'Falta conectar Google Sheets.' : (!lista.length ? 'Toca el estado de sincronización para traer las fincas de la hoja.' : (!FINCA ? 'Elige la finca para empezar.' : ''));
 }
 function marcarConfig(){ DB.config.actualizado=new Date().toISOString(); DB.cfgPend=true; persistir(); programarSync(); }
 function nPend(){ return Object.keys(DB.pend||{}).length + (DB.cfgPend?1:0); }
@@ -1556,7 +1656,7 @@ function pintarSync(){
   else if(!navigator.onLine){ t='Sin conexión · '+(n? n+(n===1?' día pendiente':' días pendientes') : 'todo guardado en el celular'); c='of'; }
   else if(SYNC.error){ t='No se pudo sincronizar · '+n+' pendientes'; c='er'; }
   else if(n||DB.cfgPend){ t=(n||1)+(n===1?' día pendiente':' pendientes'); c='pe'; }
-  else { t='Sincronizado'+(SYNC.ultimo?' '+SYNC.ultimo.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}):''); c='ok'; }
+  else { t='Sincronizado'+(SYNC.ultimo?' '+SYNC.ultimo.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}):''); c='ok'; }
   el.textContent=t; el.className='sync '+c; el.title=SYNC.error||'';
 }
 function programarSync(ms){ clearTimeout(SYNC.t); SYNC.t=setTimeout(sincronizar, ms===undefined?2500:ms); pintarSync(); }
@@ -1595,7 +1695,12 @@ async function sincronizar(manual){
   try{
     // 1. subir configuración y días pendientes (de a 10 días por envío)
     if(DB.cfgPend && !DB.config.valvulas.length) DB.cfgPend=false;
-    if(DB.cfgPend){ await llamar({accion:'guardarConfig', finca:FINCA, config:Object.assign({},DB.config,{finca:FINCA}), dispositivo:DB.dispositivo}); DB.cfgPend=false; persistir(); }
+    if(DB.cfgPend){   // un celular con metas viejas nunca debe pisar las de la hoja: primero se leen las vigentes
+      const r0=await fetch(urlSheets()+(urlSheets().includes('?')?'&':'?')+'accion=leer&finca='+encodeURIComponent(FINCA)+'&t='+Date.now(),{redirect:'follow'}), j0=await r0.json();
+      if(!j0.ok) throw new Error(j0.error||'Error al leer');
+      if(j0.config){ DB.config.rangoDren=j0.config.rangoDren; DB.config.rangoEjec=j0.config.rangoEjec; }
+      await llamar({accion:'guardarConfig', finca:FINCA, config:Object.assign({},DB.config,{finca:FINCA}), dispositivo:DB.dispositivo});
+      DB.cfgPend=false; persistir(); }
     const fs=Object.keys(DB.pend).sort();
     for(let i=0;i<fs.length;i+=10){
       const lote=fs.slice(i,i+10).filter(f=>DB.registros[f]);
@@ -1689,7 +1794,7 @@ $('cuerpo').addEventListener('keydown',e=>{
 $('fecha').addEventListener('change',()=>{ if($('fecha').value) abrirFecha($('fecha').value); else $('fecha').value=fechaActual; });
 $('bGuardar').onclick = guardarAhora;
 $('selFinca').onchange = async e=>{ const f=e.target.value; if(!f||f===FINCA) return; if(FINCA && navigator.onLine && nPend()) await sincronizar(); elegirFinca(f); };
-$('bCfgUrl').onclick = ()=>{ $('bConfig').click(); setTimeout(()=>$('cUrl').focus(),100); };
+$('bCfgUrl').onclick = ()=>$('bConfig').click();
 $('bSync').onclick = ()=>sincronizar(true);
 $('syncEstado').onclick = ()=>sincronizar(true);
 $('bImprimir').onclick = ()=>window.print();
@@ -1817,9 +1922,8 @@ $('fImport').onchange = e=>{
 let cfgTmp=null;
 $('bConfig').onclick = ()=>{
   cfgTmp = JSON.parse(JSON.stringify(DB.config));
-  $('cFinca').value=cfgTmp.finca; $('cCultivo').value=cfgTmp.cultivo; $('cUrl').value=urlSheets();
-  $('cDrMin').value=cfgTmp.rangoDren[0]; $('cDrMax').value=cfgTmp.rangoDren[1];
-  $('cEjMin').value=cfgTmp.rangoEjec[0]; $('cEjMax').value=cfgTmp.rangoEjec[1];
+  $('cFinca').value=cfgTmp.finca; $('cCultivo').value=cfgTmp.cultivo;
+  { const d=metaD(), e=metaE(), t=x=>isFinite(x)?x:'sin definir'; $('cDrMin').value=t(d[0]); $('cDrMax').value=t(d[1]); $('cEjMin').value=t(e[0]); $('cEjMax').value=t(e[1]); }
   pintarCfg(); $('modal').classList.add('on');
 };
 function pintarCfg(){
@@ -1838,13 +1942,10 @@ $('cAdd').onclick = ()=>{ cfgTmp.seq=(cfgTmp.seq||cfgTmp.valvulas.length)+1; cfg
 $('cCancel').onclick = ()=>$('modal').classList.remove('on');
 $('cSave').onclick = ()=>{
   const antes=canonCfg(DB.config);
-  cfgTmp.finca=FINCA; cfgTmp.cultivo=$('cCultivo').value.trim(); const urlN=$('cUrl').value.trim(), urlCambio=urlN!==urlSheets(); lsSet('_url', urlN===URL_SHEETS_DEFECTO?'':urlN);
-  cfgTmp.rangoDren=[num($('cDrMin').value)??30, num($('cDrMax').value)??50];
-  cfgTmp.rangoEjec=[num($('cEjMin').value)??90, num($('cEjMax').value)??110];
+  cfgTmp.finca=FINCA; cfgTmp.cultivo=$('cCultivo').value.trim();
   if(sucio) guardarAhora();
   DB.config=cfgTmp;
   if(canonCfg(cfgTmp)!==antes) marcarConfig(); else persistir();
-  if(urlCambio){ SYNC.error=null; programarSync(300); pintarSelFinca(); }
   // actualiza goteros en el registro abierto y agrega/quita filas
   const nuevo={};
   DB.config.valvulas.forEach(v=>{
