@@ -492,6 +492,77 @@ body.cel header .hd2{margin-top:6px;row-gap:6px}
 .dacc .del{color:var(--rojo);border-color:#e6b0aa}
 .box.chico{max-width:420px}.box.chico p{margin:8px 0;font-size:15px}.derr{color:var(--rojo);font-weight:600;min-height:1.3em}.dbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dbt button{padding:12px 6px;font-size:15px}.dbt .rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .box.chico input{font-size:17px;padding:10px}
+/* ==================== VISTA DE PC (todo lo que no es celular) ==================== */
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+#pcLat,#pcHd,.pcs,#pcResK{display:none}
+@media screen{
+body:not(.cel){--os:#17462f;--ln:#d3dfd7;font-family:Montserrat,system-ui,"Segoe UI",sans-serif;background:#f3f7f4;padding-left:236px}
+body:not(.cel)>header,body:not(.cel) #tabs{display:none}
+body:not(.cel) main{max-width:none;padding:0 20px 30px}
+body:not(.cel) main>*{display:none!important}
+body:not(.cel)[data-s="inicio"] #pcInicio,body:not(.cel)[data-s="pend"] #pcPend,body:not(.cel)[data-s="reg"] #pcReg,body:not(.cel)[data-s="ce"] #pcCE,body:not(.cel)[data-s="metas"] #pcMetas,
+body:not(.cel)[data-s="res"] #pcResK,body:not(.cel)[data-s="res"] #pant3,body:not(.cel)[data-s="dat"] #pDatos,body:not(.cel)[data-s="cal"] #histCard{display:block!important}
+body:not(.cel)[data-s="cal"] #regTop{display:grid!important}
+body:not(.cel) svg text{font-family:Montserrat,system-ui,sans-serif}
+/* barra lateral */
+body:not(.cel) #pcLat{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--os);color:#dbe9e0;padding:18px 14px 12px;overflow-y:auto;z-index:30}
+#pcLat h1{font-size:18px;font-weight:700;color:#fff;margin:0;padding:0 10px;text-transform:uppercase;overflow-wrap:anywhere}#pcLat p{margin:2px 0 8px;padding:0 10px;font-size:12.5px;color:#a9c7b6}
+#pcLat .g{font-size:11.5px;font-weight:700;color:#9cc2ad;padding:9px 11px 3px;border-top:1px solid #3c6a52;margin-top:7px}#pcLat p+.g{border-top:0;margin-top:0;padding-top:4px}
+#pcLat button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:inherit;font-size:13.5px;font-weight:600;padding:9px 11px;border-radius:9px;text-align:left}
+#pcLat button:hover{background:#235a3f;filter:none}#pcLat button.sel{background:#fff;color:var(--os)}
+#pcLat button:focus-visible,.pcs button:focus-visible,#pcHd button:focus-visible{outline:3px solid #7fc4a0;outline-offset:1px}
+.pi{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pcLat .bad{margin-left:auto;background:#c62828;color:#fff;border-radius:7px;font-size:11.5px;font-weight:700;padding:1px 6px}#pcLat .bad:empty{display:none}
+#pcLat .pie{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:1fr 1fr}#pcLat .pie button{font-size:12px;font-weight:500;padding:6px 8px;color:#b9d3c5}
+/* cabecera */
+body:not(.cel) #pcHd{display:flex;flex-wrap:wrap;gap:9px;align-items:center;position:sticky;top:0;background:#f3f7f4;padding:12px 20px 10px;z-index:20}
+#pcHd h2{font-size:21px;font-weight:700;color:var(--os);margin:0 4px 0 0}
+#pcHd .sp{flex:1}#pcHd .est{font-size:12.5px;color:#55655c;text-align:right;max-width:230px;line-height:1.25}
+.pb1,#pcHd select{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--ln);border-radius:9px;color:var(--txt);font:600 13px/1.2 Montserrat,system-ui,sans-serif;padding:9px 12px;min-height:38px}
+.pb1.on{background:#e2efe7;border-color:var(--verde);color:var(--verde)}.pb1.pri{background:var(--verde);border-color:var(--verde);color:#fff}
+#pcHd .fch{display:flex;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:9px;min-height:38px}#pcHd .fch button{border:0;background:none;color:var(--txt);padding:9px 10px;display:flex}#pcHd .fch b{font-size:13px;font-weight:600;padding:0 2px;white-space:nowrap}#pcHd .fch button:disabled{opacity:.3}
+#pcHd .cal{position:relative}#pcHd .cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}#pcHd .cal:focus-within{outline:3px solid #7fc4a0}
+#pcNube{border-radius:20px;padding:8px 14px}#pcNube.er{background:var(--rojo);border-color:var(--rojo)}#pcNube.pe,#pcNube.of{background:#b9770e;border-color:#b9770e}
+#pcAv{flex-basis:100%;margin:0;font-size:13px;background:#fff4d6;color:#7a5600;border-radius:8px;padding:8px 12px}#pcAv:empty{display:none}
+/* piezas comunes */
+.pcd{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:15px 16px}.pcd h3{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--os)}
+.pmu{font-size:12.5px;color:#55655c}.pgr{display:grid;gap:12px;align-items:start;margin-bottom:12px}.p3{align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr))}.p2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pba{position:relative;height:10px;background:#e4ece7;border-radius:6px;overflow:hidden}.pba i{position:absolute;left:0;top:0;bottom:0;background:var(--verde)}
+.pfl{display:flex;align-items:center;gap:10px;width:100%;border:0;border-left:6px solid;border-radius:9px;padding:11px 12px;margin-top:8px;font-size:13.5px;color:var(--txt);text-align:left}.pfl b{flex:1;font-weight:700}.pfl span{font-weight:500}.pfl .pi{width:16px;height:16px}
+.pme{display:grid;grid-template-columns:84px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-top:12px;font-weight:600}.pme strong{text-align:right;font-size:17px}.pme .pba{height:16px;border-radius:4px}.pme .m{background:#bfe4cd;left:auto}.pme .v{top:4px;bottom:4px;border-radius:0 3px 3px 0}
+.pav{display:grid;grid-template-columns:82px minmax(0,1fr) 60px;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--txt);padding:7px 0;font-weight:600;font-size:13.5px;text-align:left}.pav span:last-child{text-align:right}
+body:not(.cel) .pp{font-size:12.5px;border-radius:20px;border:1px solid transparent}body:not(.cel) .pp.nd{border:1px dashed #a9b7ae!important}
+.pch{display:flex;flex-wrap:wrap;gap:7px}.pch button{border:1px solid var(--ln);background:#fff;color:var(--txt);border-radius:8px;padding:8px 11px;font-size:13px}.pch small{color:#55655c;font-weight:500}
+/* tablas para digitar */
+.pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.pbar>b{margin-left:auto;font-size:14px}
+.ptw{border:1px solid var(--ln);border-radius:12px;overflow:auto;max-height:calc(100vh - 142px);background:#fff}
+.pt{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}.pt th{position:sticky;top:0;z-index:3;background:#e6efe9;color:var(--os);font-size:12px;font-weight:700;line-height:1.25;padding:9px 6px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.pt th button{border:0;background:none;color:inherit;font-size:12px;font-weight:700;padding:0}
+.pt td{border-right:1px solid #dfe8e2;border-bottom:1px solid #dfe8e2;text-align:center;padding:0;height:34px}.pt td.au{background:#f4f7f5;color:#44544b;padding:0 6px}.pt tr.pr td{border-top:2px solid var(--os)}
+.pt td.cb{border-radius:0;height:auto;font-size:18px;font-weight:800;padding:4px;line-height:1.25;background:#fff}.pt td.cb small{display:block;font-size:11px;font-weight:500;color:#55655c}.pt td.cb .pp{font-size:11px;padding:2px 7px}
+.pt input{width:100%;height:33px;border:0;background:transparent;text-align:center;font:600 14px Montserrat,system-ui,sans-serif;color:var(--txt);padding:0 6px;min-width:0}.pt input[data-k="nota"]{text-align:left;font-weight:500;font-size:13px}.pt input:focus{outline:2px solid var(--verde);outline-offset:-2px;background:#fffbe6}
+.pt td.falta{box-shadow:inset 0 0 0 2px #c62828}.pt td.falta input:focus{outline:none}.pt input.cero{background:var(--amb2)}
+/* resumen */
+#pcResK .fk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:12px}#pcResK .pcd{padding:12px 15px;text-align:left;color:var(--txt);font-weight:500}#pcResK b{display:block;font-size:25px;font-weight:800}
+body:not(.cel) #pant3{max-width:none;margin:0}body:not(.cel) .fdia,body:not(.cel) .rg-h,body:not(.cel) #secTb .met,body:not(.cel) #secTb>.s{display:none}
+body:not(.cel) .rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start}body:not(.cel) .rg>*{grid-column:1/-1;margin:0}
+body:not(.cel) .rg>#secMapa{grid-column:1;position:sticky;top:70px}body:not(.cel) #tbCuerpo .vgr{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.cel) .rg>#secTb{grid-column:2}
+body:not(.cel) .rg-sec{border-color:var(--ln)}body:not(.cel) .rg-sec h3{font-size:16px;font-weight:700;color:var(--os)}body:not(.cel) .bq.fin{min-height:44px}
+body:not(.cel) .bqs{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}body:not(.cel) .mapa{grid-template-columns:1fr}body:not(.cel) .vc2{cursor:pointer}
+/* datos y calendario */
+body:not(.cel) #pDatos{max-width:none!important;margin:0!important}body:not(.cel) .card{border-color:var(--ln);border-radius:14px}body:not(.cel) #pDatos .card>h2{display:none}body:not(.cel) .dt{max-height:calc(100vh - 330px)!important;min-height:260px}
+body:not(.cel) #encCard .bsep,body:not(.cel) #encCard .sec,body:not(.cel) #encCard #bConfig{display:none}
+body:not(.cel) button:not(.pb1){font-family:inherit}
+}
+@media print{#toast{display:none!important}#regTop{display:block!important}}
+@media screen and (max-width:1120px){
+#pcHd .est{display:none!important}body:not(.cel) .rg>#secMapa{position:static}
+body:not(.cel){padding-left:64px}body:not(.cel) #pcLat{width:64px;padding:14px 8px}#pcLat h1,#pcLat p,#pcLat .g span,#pcLat button>span:not(.bad),#pcLat .pie{display:none!important}#pcLat .g{padding:0;margin:8px 4px}#pcLat button{justify-content:center;padding:11px 0;position:relative}#pcLat .bad{position:absolute;right:0;top:0;font-size:10px;padding:0 4px}
+.p3{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.cel) .rg{grid-template-columns:1fr}body:not(.cel) .rg>*{grid-column:1!important}#pcResK .fk{grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.cel)[data-s="cal"] #regTop{grid-template-columns:1fr}
+}
+/* compartir (celular y PC) */
+.cbox{max-width:560px}.cbox h2{font-size:17px}.cimg{border:1px solid var(--borde);border-radius:10px;overflow:auto;max-height:58vh;background:#f3f5f4}.cimg img{display:block;width:100%}
+.cbt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}.cbt button{padding:12px 8px;font-size:14px}.cms{min-height:1.4em;margin:8px 0 0;font-size:13px;font-weight:600;color:var(--verde)}.cms.er{color:var(--rojo)}
 </style>
 </head>
 <body>
@@ -508,7 +579,11 @@ body.cel header .hd2{margin-top:6px;row-gap:6px}
 <div id="toast"></div>
 <nav id="tabs" class="no-print"><button data-tab="reg" class="sel">Registro</button><button data-tab="res">Resumen<span class="lg"> gerencial</span></button><button data-tab="dat">Datos</button></nav>
 
+<aside id="pcLat" class="no-print" aria-label="Menú"></aside>
+<div id="pcHd" class="no-print"></div>
 <main>
+  <!-- PANTALLAS DE PC -->
+  <section id="pcInicio" class="pcs no-print"></section><section id="pcPend" class="pcs no-print"></section><section id="pcReg" class="pcs no-print"></section><section id="pcCE" class="pcs no-print"></section><section id="pcMetas" class="pcs no-print"></section><section id="pcResK" class="no-print"></section>
   <section id="regTop">
   <!-- CALENDARIO -->
   <section class="card no-print" id="calCard">
@@ -647,6 +722,8 @@ body.cel header .hd2{margin-top:6px;row-gap:6px}
   </section>
 </main>
 
+<!-- MODAL COMPARTIR -->
+<div class="modal" id="modalComp"><div class="box cbox" role="dialog" aria-modal="true" aria-label="Compartir resumen"><h2>Compartir resumen</h2><div class="cimg"><img id="cpImg" alt="Resumen de riego del día"></div><div class="cbt"><button type="button" class="pri" id="cpCopiar">Copiar imagen</button><button type="button" id="cpBajar">Descargar</button><button type="button" id="cpEnviar">Compartir…</button><button type="button" id="cpCerrar">Cerrar</button></div><p class="cms" id="cpMsg" role="status"></p></div></div>
 <!-- MODAL DETALLE -->
 <div class="modal" id="modalDet"><div class="box" id="detBody"></div></div>
 
@@ -860,6 +937,7 @@ function pintarTabla(){
   if(document.body.classList.contains('cel')) pintarTarjetas(); else $('listaTarjetas').innerHTML='';
   DB.config.valvulas.forEach(v=>actualizarFila(v.id));
   actualizarTotales();
+  pcPintar();
 }
 
 function vstr(x){ return (x===null||x===undefined)?'':String(x).replace('.',','); }
@@ -1236,6 +1314,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- Compartir resumen como imagen (para WhatsApp) ---------- */
 function compartirResumen(){
+  if(esPC()) pintarPant3();   // en PC se puede compartir desde cualquier pantalla
   if(!RES) return;
   const {s,tD,tE,bajos,altos,ejec,ev,cro,ce}=RES, rD=metaD(), rE=metaE(), bls=bloques();
   const W=1080, P=48, C={v:'#1f6b45',v2:'#e8f3ec',ok:'#1e8449',ok2:'#e9f7ef',am:'#b9770e',am2:'#fef5e4',r:'#c0392b',r2:'#fdecea',t:'#1d2520',s:'#5b6660',g:'#f4f5f4',b:'#cfd6d1'};
@@ -1297,10 +1376,27 @@ function compartirResumen(){
   T('Generado '+new Date().toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'})+' · Registro de fertirriego hidroponía',W/2,y+20,20,C.s,400,'center');
   cv.toBlob(async blob=>{
     const nombre='Resumen_riego_'+slug()+'_'+fechaActual+'.png', file=new File([blob],nombre,{type:'image/png'});
-    try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Resumen de riego '+fechaActual}); return; } }catch(e){ if(e.name==='AbortError') return; }
-    descargar(blob,nombre); estado('Imagen descargada: '+nombre);
+    abrirComp(blob,nombre,file);
   },'image/png');
 }
+// Cuadro para copiar, descargar o enviar la imagen del resumen
+let COMP=null;
+function cerrarComp(){ $('modalComp').classList.remove('on'); if(COMP){ URL.revokeObjectURL(COMP.url); COMP=null; } $('cpImg').removeAttribute('src'); }
+function abrirComp(blob,nombre,file){
+  if(COMP) URL.revokeObjectURL(COMP.url);
+  COMP={blob,nombre,file,url:URL.createObjectURL(blob)};
+  $('cpImg').src=COMP.url; msgComp('');
+  $('cpCopiar').style.display = navigator.clipboard && navigator.clipboard.write && window.ClipboardItem ? '' : 'none';
+  let env=false; try{ env=!!(navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+  $('cpEnviar').style.display = env ? '' : 'none';
+  $('modalComp').classList.add('on'); ($('cpCopiar').style.display?$('cpBajar'):$('cpCopiar')).focus();
+}
+function msgComp(t,er){ $('cpMsg').textContent=t; $('cpMsg').className='cms'+(er?' er':''); }
+$('cpCopiar').onclick=async()=>{ if(!COMP) return; try{ await navigator.clipboard.write([new ClipboardItem({'image/png':COMP.blob})]); msgComp('Imagen copiada. Pégala en WhatsApp o en el correo.'); }catch(e){ msgComp('Este navegador no dejó copiar la imagen. Usa Descargar.',true); } };
+$('cpBajar').onclick=()=>{ if(!COMP) return; descargar(COMP.blob,COMP.nombre); msgComp('Imagen descargada: '+COMP.nombre); };
+$('cpEnviar').onclick=async()=>{ if(!COMP) return; try{ await navigator.share({files:[COMP.file], title:'Resumen de riego '+fechaActual}); }catch(e){ if(e.name!=='AbortError') msgComp('No se pudo compartir. Usa Copiar o Descargar.',true); } };
+$('cpCerrar').onclick=cerrarComp;
+$('modalComp').addEventListener('click',e=>{ if(e.target.id==='modalComp') cerrarComp(); });
 
 /* ---------- Gráficas SVG (sin librerías, funciona sin internet) ---------- */
 const GRAFS=[];
@@ -1308,7 +1404,7 @@ function grafica(el, fechas, series, o){
   GRAFS.push([el,fechas,series,o]); dibujar(el,fechas,series,o);
 }
 function dibujarDoble(el, fechas, series, o){
-  const W=Math.max(240, el.clientWidth||480), H=o.h||160, L=34, R=34, T=20, B=34, banda=hayMeta(o.band);
+  const W=Math.max(150, el.clientWidth||480), H=o.h||160, L=34, R=34, T=20, B=34, banda=hayMeta(o.band);
   const s1=series[0], s2=series[1], v1=s1.v.filter(v=>v!==null&&v!==undefined), v2=s2.v.filter(v=>v!==null&&v!==undefined);
   if(!v1.length && !v2.length){ el.innerHTML='<div class="nd">Sin datos</div>'; return; }
   const nice=(lo,hi)=>{ const r=((hi-lo)||4)/4, e=Math.pow(10,Math.floor(Math.log10(r))), st=[1,2,2.5,5,10].map(m=>m*e).find(m=>m>=r); return [Math.floor(lo/st)*st, Math.ceil(hi/st)*st, st]; };
@@ -1569,7 +1665,7 @@ function actualizarFila(id){
     if(d){ d.textContent=c.pDren===null?'–':fmt(c.pDren,0)+'%'; d.className=cd; }
     if(j){ j.textContent=c.pEjec===null?'–':fmt(c.pEjec,0)+'%'; j.className=ce; }
   });
-  actualizarBloque();
+  actualizarBloque(); pcFila(id);
 }
 
 /* ---------- Vista celular / tabla ---------- */
@@ -1629,6 +1725,7 @@ function actualizarTotales(){
   $('tPE').textContent = s.pEjec===null?'':fmt(s.pEjec,0)+'%';
   pintarKPIs(s);
   if(resumenVisible()) pintarPant3();
+  pcResumen();
 }
 function pintarKPIs(s){
   s = s || resumen(rec);
@@ -1692,6 +1789,7 @@ function pintarSelFinca(){
   const lista=fincasConocidas(); if(FINCA && !lista.includes(FINCA)) lista.unshift(FINCA);
   sel.innerHTML=(FINCA?'':'<option value="">Elige la finca…</option>')+lista.map(f=>'<option'+(f===FINCA?' selected':'')+'>'+esc(f)+'</option>').join('');
   $('fselAviso').textContent = !urlSheets() ? 'Falta conectar Google Sheets.' : (!lista.length ? 'Toca el estado de sincronización para traer las fincas de la hoja.' : (!FINCA ? 'Elige la finca para empezar.' : ''));
+  pcNube();
 }
 function marcarConfig(){ DB.config.actualizado=new Date().toISOString(); DB.cfgPend=true; persistir(); programarSync(); }
 function nPend(){ return Object.keys(DB.pend||{}).length + Object.keys(DB.borr||{}).length + (DB.cfgPend?1:0); }
@@ -1702,11 +1800,12 @@ function pintarSync(){
   if(!urlSheets()){ t='Sin Google Sheets configurado'; c='sn'; }
   else if(!FINCA){ t='Elige la finca'; c='pe'; }
   else if(SYNC.corriendo){ t='Sincronizando…'; c='sy'; }
-  else if(!navigator.onLine){ t='Sin conexión · '+(n? n+(n===1?' día pendiente':' días pendientes') : 'todo guardado en el celular'); c='of'; }
+  else if(!navigator.onLine){ t='Sin conexión · '+(n? n+(n===1?' día pendiente':' días pendientes') : 'todo guardado en este equipo'); c='of'; }
   else if(SYNC.error){ t=/Falta actualizar/.test(SYNC.error)?'Falta actualizar el Apps Script':'No se pudo sincronizar · '+n+(n===1?' pendiente':' pendientes'); c='er'; }
   else if(n||DB.cfgPend){ t=(n||1)+(n===1?' día pendiente':' pendientes'); c='pe'; }
   else { t='Sincronizado'+(SYNC.ultimo?' '+SYNC.ultimo.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}):''); c='ok'; }
   el.textContent=t; el.className='sync '+c; el.title=SYNC.error||'';
+  pcNube();
 }
 function programarSync(ms){ clearTimeout(SYNC.t); SYNC.t=setTimeout(sincronizar, ms===undefined?2500:ms); pintarSync(); }
 // Filas planas para la hoja "Registros" (una por válvula y día, con los cálculos)
@@ -2012,6 +2111,192 @@ $('cSave').onclick = ()=>{
   $('modal').classList.remove('on');
   pintarEncabezado(); pintarTabla(); guardarAhora();
 };
+
+/* ==================== VISTA DE PC: barra lateral y pantallas ==================== */
+const esPC = () => !document.body.classList.contains('cel');
+const ICO={"inicio": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "pend": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>", "reg": "<path d=\"M16 4h2a2 2 0 0 1 2 2v2\"/><path d=\"M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/><path d=\"M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>", "ce": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>", "cal": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "res": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "dat": "<path d=\"M3 9h18\"/><path d=\"M9 3v18\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "comp": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>", "val": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/><path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>", "prog": "<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>", "metas": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "izq": "<path d=\"m15 18-6-6 6-6\"/>", "der": "<path d=\"m9 18 6-6-6-6\"/>", "fecha": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>", "nube": "<path d=\"m17 15-5.5 5.5L9 18\"/><path d=\"M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327\"/>", "ir": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "desh": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/>", "copia": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "filtro": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>", "borrar": "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "ayuda": "<path d=\"M10 8h.01\"/><path d=\"M12 12h.01\"/><path d=\"M14 8h.01\"/><path d=\"M16 12h.01\"/><path d=\"M18 8h.01\"/><path d=\"M6 8h.01\"/><path d=\"M7 16h10\"/><path d=\"M8 12h.01\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>"};
+const ico = n => '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true">'+ICO[n]+'</svg>';
+const PCM=[['Hoy',[['inicio','inicio','Inicio'],['pend','pend','Pendientes']]],['Digitar',[['reg','reg','Registro del día'],['ce','ce','CE y pH semanal'],['cal','cal','Calendario y fechas']]],
+  ['Análisis',[['res','res','Resumen gerencial'],['dat','dat','Datos y Excel'],['@comp','comp','Compartir']]],['Ajustes',[['@val','val','Válvulas y goteros'],['@prog','prog','Riego programado'],['metas','metas','Metas de la finca']]]];
+const PCT={inicio:'Inicio',pend:'Pendientes',reg:'Registro del día',ce:'CE y pH semanal',cal:'Calendario y fechas',res:'Resumen gerencial',dat:'Datos y Excel',metas:'Metas de la finca'};
+const DESH=[];            // cambios que se pueden deshacer: {fecha, cambios:[{id, antes:{campo:valor}}]}
+let pcFalta=false, pcOrden='num', pcFoto=null;
+const pcS = () => document.body.dataset.s||'inicio';
+const cap = t => t.charAt(0).toUpperCase()+t.slice(1);
+const plV = n => n+(n===1?' válvula':' válvulas');
+
+$('pcLat').innerHTML='<h1 id="pcFinT"></h1><p>Riego · Hidroponía</p>'+PCM.map(([g,l])=>'<div class="g"><span>'+g+'</span></div>'+l.map(([k,i,t])=>'<button type="button" data-pc="'+k+'" title="'+t+'">'+ico(i)+'<span>'+t+'</span>'+(k==='pend'?'<span class="bad" id="pcBad"></span>':'')+'</button>').join('')).join('')+
+  '<div class="pie"><button type="button" data-pb="bImprimir">Imprimir</button><button type="button" data-pb="bBackup">Respaldo</button><button type="button" data-pb="bImport">Importar</button><button type="button" data-pb="bVista">Vista celular</button></div>';
+$('pcHd').innerHTML='<h2 id="pcTit"></h2><div class="fch"><button type="button" id="pcAnt" aria-label="Día anterior">'+ico('izq')+'</button><b id="pcFec"></b><button type="button" id="pcSig" aria-label="Día siguiente">'+ico('der')+'</button></div>'+
+  '<label class="pb1 cal" title="Ir a una fecha">'+ico('fecha')+'<input type="date" id="pcDate" aria-label="Ir a una fecha"></label><select id="pcFinca" aria-label="Finca"></select><span class="sp"></span>'+
+  '<button type="button" class="pb1" id="pcComp">'+ico('comp')+'Compartir</button><span class="est" id="pcEst"></span><button type="button" class="pb1 pri" id="pcNube" aria-label="Sincronizar ahora" title="Sincronizar ahora">'+ico('nube')+'</button><p id="pcAv"></p>';
+
+function pcIr(s, foco){
+  if(sucio) guardarAhora();
+  document.body.dataset.s=s; document.body.dataset.v = s==='res'?'res':s==='dat'?'dat':'reg'; marcarTabs();
+  pcPintar(); window.scrollTo({top:0});
+  if(foco){ const el=document.querySelector((s==='ce'?'#pcCE':'#pcReg')+' tr[data-id="'+CSS.escape(foco.id)+'"] [data-k="'+foco.k+'"]'); if(el){ el.focus(); el.scrollIntoView({block:'center'}); } }
+}
+function pcMover(n){ const d=new Date(fechaActual+'T12:00'); d.setDate(d.getDate()+n); const f=iso(d); if(f<=iso(new Date())) abrirFecha(f); }
+document.addEventListener('click',e=>{
+  if(!esPC()) return;
+  const b=e.target.closest('[data-pc]'); if(b){ const k=b.dataset.pc;
+    if(k==='@comp') compartirResumen(); else if(k==='@val') $('bConfig').click(); else if(k==='@prog') abrirAjuste('prog');
+    else { pcFalta=b.dataset.falta==='1'; pcIr(k, b.dataset.id?{id:b.dataset.id,k:b.dataset.campo}:null); if(b.dataset.foco) $(b.dataset.foco).focus(); } return; }
+  const p=e.target.closest('[data-pb]'); if(p) $(p.dataset.pb).click();
+});
+$('pcAnt').onclick=()=>pcMover(-1); $('pcSig').onclick=()=>pcMover(1);
+$('pcDate').onclick=()=>{ try{ $('pcDate').showPicker(); }catch(e){} };
+$('pcDate').onchange=()=>{ const f=$('pcDate').value; if(f && f<=iso(new Date())) abrirFecha(f); };
+$('pcComp').onclick=()=>compartirResumen(); $('pcNube').onclick=()=>sincronizar(true);
+$('pcFinca').onchange=e=>{ $('selFinca').value=e.target.value; $('selFinca').dispatchEvent(new Event('change')); };
+
+/* Lo que falta en el día abierto. Se calcula una sola vez y lo usan todas las pantallas */
+function pcEstado(){
+  const V=DB.config.valvulas.filter(v=>rec.filas[v.id]), sinC=[], sinD=[];
+  V.forEach(v=>{ const x=rec.filas[v.id]; if(sinCero(x.colector)===null) sinC.push(v.id); else if(sinCero(x.drenado)===null) sinD.push(v.id); });
+  const lun=lunes(fechaActual), fin=new Date(lun+'T12:00'); fin.setDate(fin.getDate()+6); const med=new Set();
+  fechasTodas().filter(f=>f>=lun&&f<=iso(fin)).forEach(f=>Object.entries(regDe(f).filas).forEach(([id,x])=>{ if(num(x.ceE)!==null||num(x.ceD)!==null||num(x.phD)!==null) med.add(id); }));
+  return {n:V.length, reg:V.length-sinC.length, sinC, sinD, sinCE:V.filter(v=>!med.has(v.id)).map(v=>v.id), sem:semanaISO(fechaActual)};
+}
+function pcPintar(){
+  if(!esPC()||!rec) return;
+  const s=pcS(); document.body.dataset.s=s;
+  $('pcTit').textContent=PCT[s]; $('pcFinT').textContent=FINCA?'Finca '+FINCA:'Sin finca';
+  document.querySelectorAll('#pcLat [data-pc]').forEach(b=>{ const a=b.dataset.pc===s; b.classList.toggle('sel',a); if(a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  const d=new Date(fechaActual+'T12:00'); $('pcFec').textContent=cap(d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'short'}).replace(/ de /g,' ').replace(',','').replace('.',''))+' · Semana '+semanaISO(fechaActual);
+  $('pcDate').value=fechaActual; $('pcDate').max=iso(new Date()); $('pcSig').disabled=fechaActual>=iso(new Date());
+  if(s==='reg') pcTabla(); if(s==='ce') pcTablaCE(); if(s==='metas') pcMetas(); if(s==='res') pintarPant3(); if(s==='dat') pintarDatos(true);
+  pcResumen(); pcNube();
+}
+function pcNube(){
+  if(!$('pcEst')) return; const a=$('syncEstado');
+  $('pcEst').textContent=a.textContent; const c=a.className.replace('sync','').trim(); $('pcNube').className='pb1 pri '+c; $('pcNube').title='Sincronizar ahora'+(a.title?'. '+a.title:'');
+  $('pcFinca').innerHTML=$('selFinca').innerHTML; $('pcFinca').value=$('selFinca').value; $('pcAv').textContent=$('fselAviso').textContent;
+}
+// Se llama con cada dato digitado: solo refresca contadores, no la tabla
+function pcResumen(){
+  if(!esPC()||!rec) return; const E=pcEstado(), s=pcS();
+  const nP=E.sinC.length+E.sinD.length; $('pcBad').textContent=nP||'';
+  document.querySelectorAll('.pcCont').forEach(c=>c.textContent=E.reg+' de '+plV(E.n));
+  if(s==='inicio') pcInicio(E); if(s==='pend') pcPend(E); if(s==='res') pcResK(E);
+  if(s==='reg') bloques().forEach((bl,i)=>{ const c=document.querySelector('#pcReg [data-pbl="'+i+'"]'); if(c) c.innerHTML=pcBloque(bl); });
+  document.querySelectorAll('.pcDesh').forEach(b=>b.disabled=!DESH.length&&!(pcFoto&&pcFoto.fecha===fechaActual&&rec.filas[pcFoto.id]&&pcDif(pcFoto.id,pcFoto.antes)));
+}
+const pcPill=(v,r,t)=>'<span class="pp '+(v===null?'nd':claseLejos(v,r)||'nt')+'">'+(t||'')+(v===null?'–':pct(v))+'</span>';
+function pcMedida(t,v,r){
+  const mx=Math.max(hayMeta(r)?r[1]*1.3:100,(v||0)*1.05), x=n=>(n/mx*100).toFixed(1)+'%';
+  return '<div class="pme"><span>'+t+'</span><div class="pba">'+(hayMeta(r)?'<i class="m" style="left:'+x(r[0])+';width:'+x(r[1]-r[0])+'"></i>':'')+(v===null?'':'<i class="v" style="width:'+x(v)+';background:'+colorR(v,r)+'"></i>')+'</div><strong style="color:'+colorR(v,r)+'">'+(v===null?'–':pct(v))+'</strong></div>';
+}
+function pcInicio(E){
+  const c=$('pcInicio'); if(!E.n){ c.innerHTML='<div class="pcd"><h3>'+(FINCA?'Esta finca todavía no tiene válvulas':'Elige la finca para empezar')+'</h3><p class="pmu">'+(FINCA?'Agrégalas en Válvulas y goteros o en la hoja Valvulas de Google Sheets.':'Usa la lista de fincas de la parte de arriba.')+'</p></div>'; return; }
+  const bls=bloques(), s=resumen(rec), rD=metaD(), rE=metaE(), bl0=E.sinC.length?bls.find(b=>b.ids.includes(E.sinC[0])):null, f=cap(fechaCorta(fechaActual));
+  const bf=bls.filter(b=>b.ids.some(id=>E.sinC.includes(id)));
+  const txt=!E.reg?'Todavía no hay lecturas de este día.':!E.sinC.length?'Todas las válvulas tienen colector.':bf.length===1?'Falta el bloque '+bf[0].b+': '+(E.sinC.length===1?'válvula ':'válvulas ')+E.sinC.map(id=>rec.filas[id].v).join(', '):'Faltan '+plV(E.sinC.length)+' en '+bf.length+' bloques';
+  const fila=(co,bg,t,v,a)=>'<button type="button" class="pfl" style="border-color:'+co+';background:'+bg+'" '+a+'><b>'+t+'</b><span>'+v+'</span>'+ico('der')+'</button>';
+  let fa=''; if(E.reg&&E.sinC.length) fa+=fila('#c62828','#fbe3e0','Colector',plV(E.sinC.length),'data-pc="reg" data-falta="1"');
+  if(E.sinD.length) fa+=fila('#c62828','#fbe3e0','Drenaje',plV(E.sinD.length),'data-pc="reg" data-falta="1"');
+  if(E.sinCE.length) fa+=fila('#e0a030','#fdf0d4','CE y pH · semana '+E.sem,(E.n-E.sinCE.length)+' de '+E.n,'data-pc="ce"');
+  if(!rec.horaIni||!rec.horaFin) fa+=fila('#2f7fc4','#dcecf8','Hora de inicio y final','sin digitar','data-pc="cal" data-foco="'+(rec.horaIni?'horaFin':'horaIni')+'"');
+  const lej=E.n&&hayMeta(rD)?DB.config.valvulas.map(v=>v.id).filter(id=>rec.filas[id]).map(id=>({id,c:calcFila(rec.filas[id])})).filter(o=>o.c.pDren!==null&&claseRango(o.c.pDren,rD)!=='ok').map(o=>Object.assign(o,{d:o.c.pDren<rD[0]?rD[0]-o.c.pDren:o.c.pDren-rD[1]})).sort((a,b)=>b.d-a.d).slice(0,9):[];
+  const fant=fechasTodas().filter(x=>x<fechaActual).pop(), ant=fant&&regDe(fant);
+  c.innerHTML='<div class="pgr p3"><div class="pcd"><h3>'+esc(f)+'</h3><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px"><b style="font-size:28px;font-weight:800;color:var(--os)">'+E.reg+' de '+E.n+'</b><span class="pmu">válvulas con colector</span></div><div class="pba"><i style="width:'+(E.reg/E.n*100)+'%"></i></div><p class="pmu" style="margin:8px 0 12px">'+esc(txt)+'</p>'+
+      (bl0?'<button type="button" class="pb1 pri" style="width:100%;justify-content:center;padding:13px" data-pc="reg" data-id="'+esc(E.sinC[0])+'" data-campo="colector">'+(E.reg?'Continuar en el bloque ':'Empezar por el bloque ')+esc(bl0.b)+ico('ir')+'</button>':'<button type="button" class="pb1 pri" style="width:100%;justify-content:center;padding:13px" data-pc="res">Ver el resumen gerencial'+ico('ir')+'</button>')+'</div>'+
+    '<div class="pcd"><h3>Lo que falta</h3>'+(fa||'<p class="pmu">Nada pendiente en este día.</p>')+'</div>'+
+    '<div class="pcd"><h3>Cómo va el riego</h3>'+pcMedida('Drenaje',s.pDren,rD)+pcMedida('Ejecución',s.pEjec,rE)+'<p class="pmu" style="margin:10px 0 0">'+(hayMeta(rD)?'Franja verde: meta de la finca ('+txtMeta(rD)+' y '+txtMeta(rE)+')':'Falta la meta en la hoja Parametros')+'</p></div></div>'+
+   '<div class="pgr p2"><div class="pcd"><h3>Avance por bloque</h3>'+bls.map(b=>{ const n=b.ids.filter(id=>!E.sinC.includes(id)&&!E.sinD.includes(id)).length; return '<button type="button" class="pav" data-pc="reg" data-id="'+esc(b.ids[0])+'" data-campo="colector"><span>Bloque '+esc(b.b)+'</span><span class="pba"><i style="width:'+n/b.ids.length*100+'%"></i></span><span>'+n+' de '+b.ids.length+'</span></button>'; }).join('')+'<p class="pmu" style="margin:6px 0 0">Válvulas con colector y drenaje</p></div>'+
+    '<div class="pcd"><h3>Válvulas más lejos de la meta de drenaje</h3>'+(lej.length?'<table class="pt"><thead><tr><th>Válvula</th><th>% Drenaje</th><th>% Ejecución</th><th>'+(fant?'Drenaje '+fant.slice(8)+'/'+fant.slice(5,7):'Anterior')+'</th></tr></thead><tbody>'+lej.map(o=>{ const x=ant&&ant.filas[o.id], p=x?calcFila(x).pDren:null; return '<tr><td><b>'+esc(nombreV(o.id))+'</b></td><td>'+pcPill(o.c.pDren,rD)+'</td><td>'+pcPill(o.c.pEjec,rE)+'</td><td>'+(p===null?'–':pct(p))+'</td></tr>'; }).join('')+'</tbody></table>':'<p class="pmu">'+(E.reg?'Ninguna fuera de la meta.':'Aparecen cuando haya lecturas.')+'</p>')+'</div></div>';
+}
+function pcPend(E){
+  const chips=(ids,k,s)=>'<div class="pch">'+ids.map(id=>{ const n=k==='ce'?0:rachaFalta(id,k); return '<button type="button" data-pc="'+s+'" data-id="'+esc(id)+'" data-campo="'+(k==='ce'?'ceE':k)+'">'+esc(nombreV(id))+(n>1?' <small>'+n+' días</small>':'')+'</button>'; }).join('')+'</div>';
+  const sec=(t,n,cu)=>n?'<div class="pcd" style="margin-bottom:12px"><h3>'+t+' <span class="pmu">· '+n+'</span></h3>'+cu+'</div>':'';
+  const fs=fechasTodas().filter(f=>DB.registros[f]&&nLect(DB.registros[f])), hu=[]; if(fs.length){ const h=hoyMenos(1); for(let i=1;i<=14;i++){ const f=hoyMenos(i); if(f>fs[0]&&f<=h&&!fs.includes(f)) hu.push(f); } }
+  $('pcPend').innerHTML=(sec('Sin colector',E.sinC.length,chips(E.sinC,'colector','reg'))+sec('Sin drenaje',E.sinD.length,chips(E.sinD,'drenado','reg'))+sec('CE y pH sin medir en la semana '+E.sem,E.sinCE.length,chips(E.sinCE,'ce','ce'))+
+    ((!rec.horaIni||!rec.horaFin)&&E.n?sec('Hora de inicio y final','sin digitar','<button type="button" class="pb1" data-pc="cal" data-foco="'+(rec.horaIni?'horaFin':'horaIni')+'">Digitar las horas'+ico('ir')+'</button>'):'')+
+    sec('Días sin registro en las últimas dos semanas',hu.length,'<div class="pch">'+hu.map(f=>'<button type="button" data-pf="'+f+'">'+esc(cap(fechaCorta(f)))+'</button>').join('')+'</div>'))||'<div class="pcd"><h3>Nada pendiente</h3><p class="pmu">El día está completo.</p></div>';
+}
+$('pcPend').addEventListener('click',e=>{ const b=e.target.closest('[data-pf]'); if(b){ abrirFecha(b.dataset.pf); pcIr('reg'); } });
+// Días seguidos (hacia atrás) en que la válvula quedó sin ese dato
+function rachaFalta(id,k){ let n=0; for(const f of fechasTodas().filter(f=>f<=fechaActual).reverse()){ const x=regDe(f).filas[id]; if(!x) continue; if(sinCero(x[k])===null) n++; else break; } return n; }
+
+/* ---------- Tabla para digitar ---------- */
+function pcBloque(bl){ const a=agg(rec,bl.ids); return esc(bl.b)+(bl.ids.length>1?'<small>'+bl.ids.length+' válv.</small>'+pcPill(a.dren,metaD(),'Dren. '):''); }
+function pcTabla(){
+  const act=document.activeElement, foco=act&&act.closest&&act.closest('#pcReg tr[data-id]')?{id:act.closest('tr').dataset.id,k:act.dataset.k}:null, ant=$('pcRegT'), y=ant?ant.scrollTop:0;
+  const r=metaD(), E=pcEstado(), conP=DB.config.valvulas.some(v=>rec.filas[v.id]&&(num(rec.filas[v.id].pulso)!==null||num(rec.filas[v.id].pulsos)!==null));
+  let bls=bloques().map((b,i)=>Object.assign({i,filas:b.ids.filter(id=>rec.filas[id]&&(!pcFalta||E.sinC.includes(id)||E.sinD.includes(id)))},b)).filter(b=>b.filas.length);
+  if(pcOrden==='dren'&&hayMeta(r)){ const d=b=>{ const v=agg(rec,b.ids).dren; return v===null?-1:v<r[0]?r[0]-v:v>r[1]?v-r[1]:0; }; bls.sort((a,b)=>d(b)-d(a)); }
+  const inp=(f,k,extra)=>'<input data-k="'+k+'"'+(k==='nota'?'':' inputmode="decimal"')+(num(f[k])===0&&k!=='nota'?' class="cero"':'')+' value="'+esc(k==='prog'&&num(f.prog)!==null?vstr(Math.round(num(f.prog)*10)/10):vstr(f[k]))+'"'+(extra||'')+' autocomplete="off">';
+  const T=(t,w)=>'<th style="'+(w?'width:'+w+'px':'')+'">'+t+'</th>';
+  let h='<div class="pbar"><button type="button" class="pb1 pcDesh" data-pa="desh">'+ico('desh')+'Deshacer</button><button type="button" class="pb1" data-pa="copia">'+ico('copia')+'Copiar programa anterior</button><button type="button" class="pb1'+(pcFalta?' on':'')+'" data-pa="falta" aria-pressed="'+pcFalta+'">'+ico('filtro')+'Solo lo que falta</button>'+
+    '<button type="button" class="pb1" data-pa="mover">'+ico('fecha')+'Cambiar fecha</button><button type="button" class="pb1" data-pa="borrar">'+ico('borrar')+'Borrar día</button><button type="button" class="pb1" data-pa="ayuda">'+ico('ayuda')+'Ayuda</button><b class="pcCont"></b></div>';
+  if(!bls.length) h+='<div class="pcd"><h3>'+(pcFalta?'No falta nada en este día':'Sin válvulas')+'</h3>'+(pcFalta?'<button type="button" class="pb1" data-pa="falta">Ver todas las válvulas</button>':'')+'</div>';
+  else h+='<div class="ptw" id="pcRegT"><table class="pt"><thead><tr><th style="width:104px"><button type="button" data-pa="orden" title="Cambiar el orden">Bloque ⇅<br><span style="font-weight:500">'+(pcOrden==='num'?'por número':'por drenaje')+'</span></button></th>'+T('Válvula',68)+T('Goteros',74)+(conP?T('Vol. pulso (L)',78)+T('Pulsos',66):'')+T('Programado (L)',104)+T('Humedad 1–3',80)+T('Colector (cc)',100)+T('Drenaje (L)',100)+T('Cama piloto (L)',88)+T('% Drenaje',88)+T('% Ejecución',92)+'<th style="min-width:150px">Nota</th>'+'</tr></thead><tbody>'+
+    bls.map(b=>b.filas.map((id,j)=>{ const f=rec.filas[id]; return '<tr data-id="'+esc(id)+'" class="'+(j?'':'pr')+'">'+(j?'':'<td class="cb" rowspan="'+b.filas.length+'" data-pbl="'+b.i+'">'+pcBloque(b)+'</td>')+'<td><b>V'+esc(f.v)+'</b></td><td class="au">'+esc(vstr(f.g))+'</td>'+(conP?'<td>'+inp(f,'pulso')+'</td><td>'+inp(f,'pulsos')+'</td>':'')+
+      '<td class="'+(f.progManual?'man':'')+'">'+inp(f,'prog')+'</td><td>'+inp(f,'hum',' maxlength="1"')+'</td><td>'+inp(f,'colector')+'</td><td data-t="dren">'+inp(f,'drenado')+'</td><td class="au" data-o="piloto"></td><td data-o="pdren"></td><td data-o="pejec"></td><td>'+inp(f,'nota')+'</td></tr>'; }).join('')).join('')+'</tbody></table></div>';
+  $('pcReg').innerHTML=h; DB.config.valvulas.forEach(v=>pcFila(v.id));
+  if($('pcRegT')) $('pcRegT').scrollTop=y;
+  if(foco){ const el=document.querySelector('#pcReg tr[data-id="'+CSS.escape(foco.id)+'"] [data-k="'+foco.k+'"]'); if(el) el.focus(); }
+}
+function pcTablaCE(){
+  const ce=ceSemana(), sa=ce.sems[ce.sems.length-1], act=document.activeElement, foco=act&&act.closest&&act.closest('#pcCE tr[data-id]')?{id:act.closest('tr').dataset.id,k:act.dataset.k}:null, y=$('pcCET')?$('pcCET').scrollTop:0, E=pcEstado();
+  const inp=(f,k)=>'<td><input data-k="'+k+'" inputmode="decimal" autocomplete="off"'+(num(f[k])===0?' class="cero"':'')+' value="'+esc(vstr(f[k]))+'"></td>';
+  $('pcCE').innerHTML='<div class="pbar"><button type="button" class="pb1 pcDesh" data-pa="desh">'+ico('desh')+'Deshacer</button><span class="pmu">Se mide una vez por semana. Queda guardado en el día abierto.</span><b>Semana '+sa.sem+': '+sa.n+' de '+plV(sa.de)+'</b></div>'+
+    '<div class="ptw" id="pcCET"><table class="pt"><thead><tr><th style="width:90px">Bloque</th><th style="width:80px">Válvula</th><th>CE balde</th><th>pH balde</th><th>CE emisor</th><th>pH emisor</th><th>CE drenaje</th><th>pH drenaje</th><th style="width:120px">CE drenaje − emisor</th><th style="width:150px">Esta semana</th></tr></thead><tbody>'+
+    bloques().map(b=>b.ids.filter(id=>rec.filas[id]).map((id,j,l)=>{ const f=rec.filas[id]; return '<tr data-id="'+esc(id)+'" class="'+(j?'':'pr')+'">'+(j?'':'<td class="cb" rowspan="'+l.length+'">'+esc(b.b)+'</td>')+'<td><b>V'+esc(f.v)+'</b></td>'+['ceB','phB','ceE','phE','ceD','phD'].map(k=>inp(f,k)).join('')+'<td class="au" data-o="dce"></td><td class="au">'+(E.sinCE.includes(id)?'Sin medir':'Medida')+'</td></tr>'; }).join('')).join('')+'</tbody></table></div>';
+  DB.config.valvulas.forEach(v=>pcFila(v.id)); $('pcCET').scrollTop=y;
+  if(foco){ const el=document.querySelector('#pcCE tr[data-id="'+CSS.escape(foco.id)+'"] [data-k="'+foco.k+'"]'); if(el) el.focus(); }
+}
+function pcFila(id){
+  const f=rec.filas[id]; if(!f||!esPC()) return; const c=calcFila(f);
+  document.querySelectorAll('.pcs tr[data-id="'+CSS.escape(id)+'"]').forEach(tr=>{ const o=k=>tr.querySelector('[data-o="'+k+'"]');
+    if(o('piloto')){ o('piloto').textContent=fmt(c.piloto,1); o('pdren').innerHTML=pcPill(c.pDren,metaD()); o('pejec').innerHTML=pcPill(c.pEjec,metaE()); tr.querySelector('[data-t="dren"]').classList.toggle('falta',sinCero(f.colector)!==null&&sinCero(f.drenado)===null); }
+    if(o('dce')){ const a=num(f.ceE), b=num(f.ceD), d=a!==null&&b!==null?b-a:null; o('dce').textContent=fmt(d,2); o('dce').style.color=d>DCE[1]?'var(--rojo)':d>DCE[0]?'var(--amb)':''; o('dce').style.fontWeight=700; } });
+}
+function pcMetas(){
+  const f=(t,r)=>'<tr><td style="text-align:left;padding:0 12px"><b>'+t+'</b></td><td>'+(hayMeta(r)?r[0]+' %':'sin definir')+'</td><td>'+(hayMeta(r)?r[1]+' %':'sin definir')+'</td></tr>';
+  $('pcMetas').innerHTML='<div class="pcd" style="max-width:640px"><h3>Metas de '+esc(FINCA||'la finca')+'</h3><table class="pt"><thead><tr><th>Indicador</th><th>Mínimo</th><th>Máximo</th></tr></thead><tbody>'+f('Drenaje',metaD())+f('Ejecución de riego',metaE())+'</tbody></table><p class="pmu">Se cambian en la hoja <b>Parametros</b> de Google Sheets y llegan a todos los equipos en la siguiente sincronización.</p></div>';
+}
+function pcResK(E){
+  if(!RES) return; const s=RES.s, k=(t,v,sub,co,ir)=>'<button type="button" class="pcd" '+(ir?'data-ir="'+ir+'"':'tabindex="-1" style="cursor:default"')+'><span class="pmu">'+t+'</span><b style="color:'+co+'">'+v+'</b><span class="pmu">'+sub+'</span></button>', fd=RES.bajos.length+RES.altos.length, nf=E.sinC.length+E.sinD.length;
+  $('pcResK').innerHTML='<div class="fk">'+k('Drenaje',pct(s.pDren)+' '+RES.tD.f,'Meta '+txtMeta(metaD()),colorR(s.pDren,metaD()))+k('Ejecución',pct(s.pEjec)+' '+RES.tE.f,'Meta '+txtMeta(metaE()),colorR(s.pEjec,metaE()))+k('Registradas',E.reg+' de '+E.n,E.sinC.length?'Sin colector: '+E.sinC.length:'Todas con colector','var(--os)')+
+    k('Fuera de meta',String(RES.ejec.length),'en ejecución · '+fd+' en drenaje','var(--rojo)','secAl')+k('Sin dato',String(nf),E.sinD.length+' de drenaje · '+E.sinC.length+' de colector',nf?'var(--rojo)':'var(--ok)',$('secCero')?'secCero':'')+'</div>';
+}
+/* ---------- Digitar, teclado y deshacer ---------- */
+const pcCampos=['prog','progManual','pulso','pulsos','hum','colector','drenado','ceB','phB','ceE','phE','ceD','phD','nota'];
+const pcToma=id=>{ const o={}; pcCampos.forEach(k=>o[k]=rec.filas[id][k]); return o; };
+function pcAnotar(cambios){ if(!cambios.length) return; DESH.push({fecha:fechaActual,cambios}); if(DESH.length>100) DESH.shift(); }
+function pcDif(id,antes){ const o={}; let n=0; pcCampos.forEach(k=>{ if(String(antes[k]??'')!==String(rec.filas[id][k]??'')){ o[k]=antes[k]; n++; } }); return n?{id,antes:o}:null; }
+function pcCerrarFoto(){ if(pcFoto&&pcFoto.fecha===fechaActual&&rec.filas[pcFoto.id]){ const d=pcDif(pcFoto.id,pcFoto.antes); if(d) pcAnotar([d]); } pcFoto=null; }
+function pcDeshacer(){
+  pcCerrarFoto();
+  const u=DESH.pop(); if(!u) return;
+  if(u.fecha!==fechaActual) abrirFecha(u.fecha);
+  u.cambios.forEach(c=>{ if(rec.filas[c.id]) Object.assign(rec.filas[c.id],c.antes); });
+  guardarAhora(); pintarTabla(); alerta('Cambio deshecho: '+(u.cambios.length===1?nombreV(u.cambios[0].id):plV(u.cambios.length)));
+}
+['pcReg','pcCE'].forEach(z=>{ const c=$(z);
+  c.addEventListener('focusin',e=>{ if(!e.target.dataset.k) return; const id=e.target.closest('tr').dataset.id; pcFoto={id,fecha:fechaActual,antes:pcToma(id)}; e.target.select(); });
+  c.addEventListener('focusout',e=>{ if(e.target.dataset.k&&e.target.isConnected){ const tr=e.target.closest('tr'), f=rec.filas[tr.dataset.id]; if(e.target.dataset.k==='prog'&&e.target.value===''&&f&&num(f.prog)!==null) e.target.value=vstr(f.prog); pcCerrarFoto(); pcResumen(); } });
+  c.addEventListener('input',e=>{ if(e.target.dataset.k==='hum') e.target.value=e.target.value.replace(/[^123]/g,''); alEditar(e); });
+  c.addEventListener('keydown',e=>{ const el=e.target, k=el.dataset.k; if(!k) return; let d=null;
+    if(e.key==='Enter') d=[e.shiftKey?-1:1,0]; else if(e.key==='ArrowDown') d=[1,0]; else if(e.key==='ArrowUp') d=[-1,0];
+    else if(e.key==='ArrowRight'&&el.selectionEnd===el.value.length) d=[0,1]; else if(e.key==='ArrowLeft'&&el.selectionStart===0) d=[0,-1];
+    if(!d) return; e.preventDefault();
+    if(d[0]){ const col=[...c.querySelectorAll('tr[data-id] [data-k="'+k+'"]')], t=col[col.indexOf(el)+d[0]]; if(t) t.focus(); }
+    else { const fl=[...el.closest('tr').querySelectorAll('[data-k]')], t=fl[fl.indexOf(el)+d[1]]; if(t) t.focus(); } });
+  c.addEventListener('click',e=>{ const b=e.target.closest('[data-pa]'); if(!b) return; const a=b.dataset.pa;
+    if(a==='desh') pcDeshacer();
+    if(a==='falta'){ pcFalta=!pcFalta; pcPintar(); }
+    if(a==='orden'){ pcOrden=pcOrden==='num'?'dren':'num'; pcPintar(); }
+    if(a==='mover'||a==='borrar'){ if(sucio) guardarAhora(); if(!DB.registros[fechaActual]) alerta('Este día todavía no tiene registros'); else (a==='mover'?pedirMover:pedirBorrar)(fechaActual); }
+    if(a==='copia'){ const ant=registroAnterior(fechaActual); if(!ant){ alerta('No hay un día anterior con registros'); return; }
+      const cs=[]; Object.keys(rec.filas).forEach(id=>{ const p=ant.filas[id]; if(!p) return; const t=pcToma(id); ['prog','progManual','pulso','pulsos'].forEach(k=>rec.filas[id][k]=p[k]); const d=pcDif(id,t); if(d) cs.push(d); });
+      if(!cs.length){ alerta('El programa ya es igual al del '+fechaCorta(ant.fecha)); return; }
+      pcAnotar(cs); guardarAhora(); pintarTabla(); alerta('Programa copiado del '+fechaCorta(ant.fecha)+' en '+plV(cs.length)); }
+    if(a==='ayuda'){ $('diaBox').innerHTML='<h2>Digitar con el teclado</h2><p><b>Enter</b> o <b>↓</b>: baja a la siguiente válvula. <b>↑</b>: sube.<br><b>←</b> y <b>→</b>: cambian de columna.<br><b>Supr</b>: borra la casilla.<br><b>Deshacer</b>: devuelve el último cambio.</p><p>Recuadro rojo: tiene colector y falta el drenaje. Un 0 cuenta como sin dato y no entra a los promedios.</p><p>Si borras el Programado, vuelve a calcularse con volumen por pulso × pulsos.</p><div class="dbt" style="grid-template-columns:1fr"><button type="button" class="pri" id="diaNo">Entendido</button></div>'; $('modalDia').classList.add('on'); $('diaNo').onclick=cerrarDia; $('diaNo').focus(); } });
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal.on').forEach(m=>m.id==='modalComp'?cerrarComp():(m.id==='modalDet'||m.id==='modalDia')&&m.classList.remove('on')); });
 
 /* ---------- Inicio: día anterior ---------- */
 aplicarVista();

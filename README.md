@@ -95,3 +95,9 @@ En la app, pestaña **Registro → pantalla de ajustes**:
 - **Válvulas**: cultivo, goteros y añadir o quitar válvulas. El nombre de la finca y las metas de drenaje y ejecución se cambian en la hoja de Google.
 
 Los cambios de configuración también se sincronizan a los demás celulares.
+
+## Vista de PC
+En pantallas de 760 px o más la app muestra una barra lateral con cuatro grupos: **Hoy** (Inicio, Pendientes), **Digitar** (Registro del día, CE y pH semanal, Calendario y fechas), **Análisis** (Resumen gerencial, Datos y Excel, Compartir) y **Ajustes** (Válvulas y goteros, Riego programado, Metas). El celular conserva su propia vista.
+- En la tabla: Enter o ↓ baja, ↑ sube, ← → cambian de columna y **Deshacer** devuelve el último cambio.
+- **Compartir** abre la imagen del resumen para copiarla, descargarla o enviarla.
+- `montserrat.woff2` es la letra de esta vista (licencia SIL OFL); el celular no la descarga.
