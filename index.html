@@ -1670,7 +1670,8 @@ function actualizarFila(id){
 
 /* ---------- Vista celular / tabla ---------- */
 let vistaManual = null;
-try{ vistaManual = localStorage.getItem(KEY+'_vista'); }catch(e){}
+// El cambio manual de vista dura solo mientras la pestaña esté abierta: un PC siempre vuelve a abrir con la vista de PC
+try{ localStorage.removeItem(KEY+'_vista'); vistaManual = sessionStorage.getItem(KEYB+'_vista'); }catch(e){}
 function aplicarVista(){
   const cel = vistaManual ? vistaManual==='cel' : window.innerWidth < 760;
   const cambio = cel !== document.body.classList.contains('cel');
@@ -1679,12 +1680,12 @@ function aplicarVista(){
   const btns=document.querySelector('.btns.no-print'), hist=$('histCard');
   if(cel){ $('p3Btns').appendChild(btns); $('p3Hist').appendChild(hist); }
   else { $('encCard').insertBefore(btns, document.querySelector('#encCard .bnav')); document.querySelector('main').appendChild(hist); }
-  $('bVista').textContent = cel ? 'Vista tabla' : 'Vista celular';
+  $('bVista').textContent = cel ? (window.innerWidth<760 ? 'Vista tabla' : 'Volver a la vista de PC') : 'Vista celular';
   return cambio;
 }
 $('bVista').onclick = ()=>{
   vistaManual = document.body.classList.contains('cel') ? 'tabla' : 'cel';
-  try{ localStorage.setItem(KEY+'_vista', vistaManual); }catch(e){}
+  try{ sessionStorage.setItem(KEYB+'_vista', vistaManual); }catch(e){}
   aplicarVista(); pintarTabla(); marcarTabs(); if(resumenVisible()) pintarPant3();
 };
 window.addEventListener('resize',()=>{ if(!vistaManual && aplicarVista()) pintarTabla(); });
